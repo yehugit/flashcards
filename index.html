@@ -3,18 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spanish and Japanese flashcards</title>
-<meta name="claude:search" content="A phone-friendly flashcard app for travel Spanish and Japanese, with a Spanish deck for talking with home contractors and vocabulary decks of everyday words and verbs. Flip cards with spaced repetition, listening quizzes where you hear a phrase and pick its meaning, speaking practice that compares what you say with the phrase, and short grammar lessons on verb forms with conjugation tables and drills. Similar to Anki combined with a pocket phrasebook.">
+<title>Language cards</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Language cards">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1f2a5c">
+<meta name="claude:search" content="A phone-friendly flashcard app for travel Spanish, Japanese and Mandarin Chinese, with a Spanish deck for talking with home contractors and vocabulary decks of everyday words and verbs. Flip cards with spaced repetition, listening quizzes where you hear a phrase and pick its meaning, speaking practice that compares what you say with the phrase, short grammar lessons with tables and drills, a kana trainer for Japanese and a tone trainer for Chinese. Similar to Anki combined with a pocket phrasebook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbf6ee,#17120f);--card:light-dark(#fff,#241c17);--ink:light-dark(#1d1612,#f6eee6);--mute:light-dark(#6d625a,#b8aa9e);--line:light-dark(#e8ddd0,#3a2f27);--band:#b83a14;--acc:#b83a14;--hi:#f2b632;--ok:light-dark(#1d7f46,#4cc27e);--no:light-dark(#b3261e,#ff7b72)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-lang=zh]{--bg:light-dark(#fbf5f0,#1a1110);--card:light-dark(#fff,#261816);--line:light-dark(#ecdcd3,#3d2925);--mute:light-dark(#6e5d57,#bba59e);--band:#9e1b1b;--acc:#b5191f;--hi:#f6c343}
 body[data-lang=ja]{--bg:light-dark(#f4f3f8,#10121b);--card:light-dark(#fff,#1a1d2b);--line:light-dark(#dcdbe6,#2c3044);--mute:light-dark(#5f6275,#a9acc0);--band:#1f2a5c;--acc:#c8102e;--hi:#ff6b6b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,"Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
 button,select,input,textarea{font:inherit;color:inherit}
 [lang=ja],.jp{font-family:"Noto Sans JP",Figtree,sans-serif}
+[lang=zh]{font-family:"Noto Sans SC",Figtree,sans-serif}
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 pre,.scroll{overflow-x:auto}
@@ -37,14 +46,19 @@ h1{font-size:clamp(28px,7vw,38px);line-height:1.05;margin:0;font-weight:800}
 <header class="top">
  <div class="wrap">
   <div class="row">
-   <h1>Phrase cards</h1>
-   <div class="seg" id="langSeg" role="group" aria-label="Language"><button data-lang="es" aria-pressed="true">Español</button><button data-lang="ja" lang="ja" aria-pressed="false">日本語</button></div>
+   <h1>Language cards</h1>
+   <div class="seg" id="langSeg" role="group" aria-label="Language"><button data-lang="es" aria-pressed="true">Español</button><button data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button data-lang="zh" lang="zh" aria-pressed="false">中文</button></div>
   </div>
-  <nav class="tabs" id="tabs" role="tablist"><button data-mode="cards" role="tab" aria-selected="true">Cards</button><button data-mode="listen" role="tab">Listen</button><button data-mode="speak" role="tab">Speak</button><button data-mode="kana" role="tab" hidden>Kana</button><button data-mode="grammar" role="tab">Grammar</button></nav>
+  <nav class="tabs" id="tabs" role="tablist"><button data-mode="cards" role="tab" aria-selected="true">Cards</button><button data-mode="listen" role="tab">Listen</button><button data-mode="speak" role="tab">Speak</button><button data-mode="kana" role="tab" hidden>Kana</button><button data-mode="tones" role="tab" hidden>Tones</button><button data-mode="grammar" role="tab">Grammar</button></nav>
  </div>
 </header>
 <style>
 .chips[hidden]{display:none}
+.topics summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none}
+.topics summary::-webkit-details-marker{display:none}
+.tsel{flex:1;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tchg{flex:none;color:var(--acc);font-weight:700;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.topics .cgrp{margin-top:8px}
 .chips{display:grid;gap:6px;padding:12px 0 4px}
 .cgrp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .cgl{font-size:12px;font-weight:700;color:var(--mute);width:58px;flex:none}
@@ -140,6 +154,17 @@ details.settings summary{min-height:48px;display:flex;align-items:center;font-we
 .kopt{font-size:32px;justify-content:center}
 .kro{font-size:20px;justify-content:center}
 #kwin{width:100%;font-size:18px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);min-height:48px}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tcard{display:grid;gap:4px;justify-items:start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;color:var(--ink)}
+.tcard svg{color:var(--acc)}
+.tcard b{font-size:14px}
+.tcard span{font-size:13px;color:var(--mute)}
+.tpy{font-size:30px!important;font-weight:800;color:var(--acc)!important;line-height:1}
+.tch{color:var(--ink)!important}
+.tsets{display:grid;gap:8px}
+.tset{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tmean{grid-column:1/-1;font-size:12px;color:var(--mute);margin-top:-2px}
+.trules{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line);vertical-align:-2px;margin-right:4px}
 </style>
@@ -156,7 +181,7 @@ details.settings summary{min-height:48px;display:flex;align-items:center;font-we
    <p class="sync">No sound at all? Turn off Silent mode with the switch or Action button on your iPhone and turn the volume up; phone voices stay quiet in Silent mode.</p>
    <label>Cards show first <select id="dirSel"><option value="en">English, recall the phrase</option><option value="tl">The phrase, recall the English</option></select></label>
    <label>New cards per session <select id="newSel"><option>5</option><option selected>10</option><option>20</option><option>30</option></select></label>
-   <label class="tog" id="romaWrap"><input type="checkbox" id="romaChk" checked> Show romaji under Japanese</label>
+   <label class="tog" id="romaWrap"><input type="checkbox" id="romaChk" checked> <span id="romaLbl">Show romaji under Japanese</span></label>
    <p class="sync" id="sync">Progress is saved in this browser on this device.</p>
    <button class="btn" id="resetBtn" type="button">Reset progress for this language</button>
   </div>
@@ -166,7 +191,7 @@ details.settings summary{min-height:48px;display:flex;align-items:center;font-we
 
 <script>
 {
-const CATS={basics:'Basics',go:'Directions',hotel:'Hotel',food:'Food',shop:'Shopping',help:'Emergencies',time:'Numbers',work:'Contractors',wcore:'Everyday words',wverb:'Verbs',wdesc:'Describing words',whouse:'House words',wmenu:'Menu words',wingr:'Ingredients and cooking words'};
+const CATS={basics:'Basics',go:'Directions',hotel:'Hotel',food:'Food',shop:'Shopping',help:'Emergencies',time:'Numbers',work:'Contractors',wcore:'Everyday words',wverb:'Verbs',wdesc:'Describing words',whouse:'House words',wmenu:'Menu words',wingr:'Ingredients and cooking words',z_greet:'Greetings',z_family:'Family',z_school:'School',z_daily:'Daily life',z_hobby:'Hobbies',z_feel:'Feelings and health',z_weather:'Weather',z_time:'Time and dates',z_food:'Food',z_shop:'Shopping',z_place:'Places',zw_num:'Numbers and measure words',zw_people:'People words',zw_school:'School words',zw_verb:'Verbs',zw_adj:'Describing words',zw_time:'Time words',zw_body:'Body words',zw_animal:'Animal words',zw_color:'Color words',zw_food:'Food words',zw_place:'Place words',zw_func:'Linking words'};
 
 // Spanish: [category, English, Spanish, note, grammar lesson id]
 const ES=[
@@ -658,6 +683,289 @@ const JA=[
 ['wingr','tax included, before tax','税込、税抜','ぜいこみ、ぜいぬき','zeikomi, zeinuki','Menus may show either price.']
 ];
 
+// Chinese: [category, English, characters, pinyin, note, grammar lesson id]
+const ZH=[
+['z_greet','Hello','你好','nǐ hǎo','Two 3rd tones in a row: said ní hǎo.','shi'],
+['z_greet','Hello, teacher','老师好','lǎoshī hǎo','How students greet a teacher.'],
+['z_greet','Good morning','早上好','zǎoshang hǎo'],
+['z_greet','Goodbye, see you tomorrow','再见，明天见','zàijiàn, míngtiān jiàn'],
+['z_greet','Thank you','谢谢','xièxie'],
+['z_greet','You are welcome','不客气','bú kèqi','不 becomes bú before a 4th tone.','neg'],
+['z_greet','Sorry','对不起','duìbuqǐ'],
+['z_greet','It does not matter','没关系','méi guānxi','The usual reply to 对不起.','neg'],
+['z_greet','What is your name?','你叫什么名字？','nǐ jiào shénme míngzi?','','qwords'],
+['z_greet','My name is Li Ming','我叫李明','wǒ jiào Lǐ Míng','Swap in your own name.'],
+['z_greet','Nice to meet you','很高兴认识你','hěn gāoxìng rènshi nǐ'],
+['z_greet','How are you?','你好吗？','nǐ hǎo ma?','','shi'],
+['z_greet','I am fine, and you?','我很好，你呢？','wǒ hěn hǎo, nǐ ne?','','ne'],
+['z_greet','I am American','我是美国人','wǒ shì Měiguó rén','','shi'],
+['z_greet','I do not understand','我不懂','wǒ bù dǒng','','neg'],
+['z_greet','Please say it again','请再说一遍','qǐng zài shuō yí biàn'],
+['z_greet','How do you say this in Chinese?','这个用中文怎么说？','zhège yòng Zhōngwén zěnme shuō?','','qwords'],
+['z_greet','What does this word mean?','这个词是什么意思？','zhège cí shì shénme yìsi?','','qwords'],
+['z_family','There are four people in my family','我家有四口人','wǒ jiā yǒu sì kǒu rén','口 is the measure word for family members.','measure'],
+['z_family','Dad, mom, older brother and me','爸爸、妈妈、哥哥和我','bàba, māma, gēge hé wǒ','和 joins nouns only, not sentences.'],
+['z_family','Do you have brothers or sisters?','你有兄弟姐妹吗？','nǐ yǒu xiōngdì jiěmèi ma?','','shi'],
+['z_family','I have a younger sister','我有一个妹妹','wǒ yǒu yí ge mèimei','','measure'],
+['z_family','I do not have any brothers','我没有哥哥和弟弟','wǒ méiyǒu gēge hé dìdi','','neg'],
+['z_family','How old are you?','你几岁了？','nǐ jǐ suì le?','For a teen or adult: 你多大了？','qwords'],
+['z_family','I am twelve years old','我十二岁','wǒ shí\'èr suì','No 是 needed before an age.'],
+['z_family','My mom is a doctor','我妈妈是医生','wǒ māma shì yīshēng','','shi'],
+['z_family','What does your dad do for work?','你爸爸做什么工作？','nǐ bàba zuò shénme gōngzuò?','','qwords'],
+['z_family','This is my friend','这是我的朋友','zhè shì wǒ de péngyou','','de'],
+['z_family','He is tall and also very kind','他很高，也很善良','tā hěn gāo, yě hěn shànliáng','','shi'],
+['z_family','My grandma lives in Beijing','我奶奶住在北京','wǒ nǎinai zhù zài Běijīng','奶奶 is dad\'s mother; mom\'s mother is 外婆 or 姥姥.','zai'],
+['z_school','What grade are you in?','你上几年级？','nǐ shàng jǐ niánjí?','','qwords'],
+['z_school','I am in seventh grade','我上七年级','wǒ shàng qī niánjí','Middle school is 初中 (chūzhōng).'],
+['z_school','What is your favorite class?','你最喜欢什么课？','nǐ zuì xǐhuan shénme kè?','','bi'],
+['z_school','I like math best','我最喜欢数学','wǒ zuì xǐhuan shùxué','','bi'],
+['z_school','Chinese is a bit hard, but very interesting','中文有点儿难，但是很有意思','Zhōngwén yǒudiǎnr nán, dànshì hěn yǒu yìsi','有点儿 + adjective = a bit too, usually a complaint.','conn'],
+['z_school','We have a test tomorrow','我们明天有考试','wǒmen míngtiān yǒu kǎoshì','','time'],
+['z_school','Did you finish your homework?','你做完作业了吗？','nǐ zuò wán zuòyè le ma?','完 after a verb means finished.','le'],
+['z_school','I have not finished yet','我还没做完','wǒ hái méi zuò wán','','neg'],
+['z_school','Teacher, I have a question','老师，我有一个问题','lǎoshī, wǒ yǒu yí ge wèntí','','measure'],
+['z_school','Can I borrow your pen?','我可以借你的笔吗？','wǒ kěyǐ jiè nǐ de bǐ ma?','','modal'],
+['z_school','Please open your books to page ten','请打开书，翻到第十页','qǐng dǎkāi shū, fān dào dì shí yè','第 + number makes first, second, tenth.'],
+['z_school','How do you write this character?','这个字怎么写？','zhège zì zěnme xiě?','','qwords'],
+['z_school','School is out at three thirty','三点半放学','sān diǎn bàn fàngxué','','time'],
+['z_school','The library is next to the gym','图书馆在体育馆旁边','túshūguǎn zài tǐyùguǎn pángbiān','','place'],
+['z_daily','I get up at seven every day','我每天七点起床','wǒ měitiān qī diǎn qǐchuáng','Time words go before the verb.','time'],
+['z_daily','I go to school by bus','我坐公交车上学','wǒ zuò gōngjiāochē shàngxué','坐 = ride, take (a vehicle).'],
+['z_daily','I walk to school','我走路去学校','wǒ zǒulù qù xuéxiào'],
+['z_daily','I eat breakfast at home','我在家吃早饭','wǒ zài jiā chī zǎofàn','','zai'],
+['z_daily','After school I do my homework','放学以后我做作业','fàngxué yǐhòu wǒ zuò zuòyè','以后 = after.','time'],
+['z_daily','I usually go to bed at ten','我一般十点睡觉','wǒ yìbān shí diǎn shuìjiào','','time'],
+['z_daily','What are you doing?','你在做什么？','nǐ zài zuò shénme?','','zai'],
+['z_daily','I am watching TV','我在看电视','wǒ zài kàn diànshì','在 before a verb = in the middle of doing it.','zai'],
+['z_daily','I am busy today','我今天很忙','wǒ jīntiān hěn máng','','shi'],
+['z_daily','I help my mom with housework','我帮妈妈做家务','wǒ bāng māma zuò jiāwù'],
+['z_daily','I listen to music while doing homework','我一边做作业一边听音乐','wǒ yìbiān zuò zuòyè yìbiān tīng yīnyuè','','conn'],
+['z_hobby','What do you like to do?','你喜欢做什么？','nǐ xǐhuan zuò shénme?','','qwords'],
+['z_hobby','I like playing basketball','我喜欢打篮球','wǒ xǐhuan dǎ lánqiú','Ball games use 打, or 踢 (kick) for soccer: 踢足球.'],
+['z_hobby','I can play the piano','我会弹钢琴','wǒ huì tán gāngqín','','modal'],
+['z_hobby','I often read on weekends','我周末常常看书','wǒ zhōumò chángcháng kàn shū','','time'],
+['z_hobby','Do you want to see a movie with me?','你想跟我一起去看电影吗？','nǐ xiǎng gēn wǒ yìqǐ qù kàn diànyǐng ma?','','modal'],
+['z_hobby','Sure! When shall we go?','好啊！我们什么时候去？','hǎo a! wǒmen shénme shíhou qù?','','qwords'],
+['z_hobby','He runs very fast','他跑得很快','tā pǎo de hěn kuài','','dede'],
+['z_hobby','She sings really well','她唱歌唱得很好','tā chàng gē chàng de hěn hǎo','','dede'],
+['z_hobby','I have been to China','我去过中国','wǒ qù guo Zhōngguó','过 = have done before.','le'],
+['z_hobby','I have never played tennis','我没打过网球','wǒ méi dǎ guo wǎngqiú','','le'],
+['z_hobby','Let us play together','我们一起玩吧','wǒmen yìqǐ wán ba','吧 makes a suggestion.','ne'],
+['z_feel','I am very happy','我很高兴','wǒ hěn gāoxìng'],
+['z_feel','I am a little tired','我有点儿累','wǒ yǒudiǎnr lèi'],
+['z_feel','Are you hungry?','你饿不饿？','nǐ è bu è?','"Hungry not hungry?" is another way to ask yes-or-no.','qwords'],
+['z_feel','I am thirsty','我渴了','wǒ kě le','','le'],
+['z_feel','I do not feel well','我不舒服','wǒ bù shūfu','','neg'],
+['z_feel','I have a headache','我头疼','wǒ tóu téng'],
+['z_feel','I caught a cold','我感冒了','wǒ gǎnmào le','','le'],
+['z_feel','Get well soon','早日康复','zǎorì kāngfù'],
+['z_feel','Do not worry','别担心','bié dānxīn','别 + verb = don\'t.'],
+['z_feel','I am nervous because of the test','因为要考试，所以我很紧张','yīnwèi yào kǎoshì, suǒyǐ wǒ hěn jǐnzhāng','','conn'],
+['z_feel','What a pity!','太可惜了！','tài kěxī le!','太…了 = too, or really.','le'],
+['z_weather','How is the weather today?','今天天气怎么样？','jīntiān tiānqì zěnmeyàng?','','qwords'],
+['z_weather','It is sunny today','今天是晴天','jīntiān shì qíngtiān'],
+['z_weather','It is raining','下雨了','xià yǔ le','Snowing: 下雪了.','le'],
+['z_weather','It is very hot today','今天很热','jīntiān hěn rè'],
+['z_weather','Today is colder than yesterday','今天比昨天冷','jīntiān bǐ zuótiān lěng','','bi'],
+['z_weather','It is getting warmer and warmer','天气越来越暖和了','tiānqì yuè lái yuè nuǎnhuo le','','conn'],
+['z_weather','My favorite season is fall','我最喜欢秋天','wǒ zuì xǐhuan qiūtiān','','bi'],
+['z_weather','It might rain tomorrow','明天可能会下雨','míngtiān kěnéng huì xià yǔ','会 here means "will probably".','modal'],
+['z_time','What time is it now?','现在几点？','xiànzài jǐ diǎn?','','qwords'],
+['z_time','It is a quarter past eight','现在八点一刻','xiànzài bā diǎn yí kè','一刻 = a quarter hour. Also 八点十五分.','time'],
+['z_time','What is the date today?','今天几月几号？','jīntiān jǐ yuè jǐ hào?','','qwords'],
+['z_time','Today is December thirteenth','今天十二月十三号','jīntiān shí\'èr yuè shísān hào','Month before day: big to small.','time'],
+['z_time','What day of the week is it?','今天星期几？','jīntiān xīngqī jǐ?','','qwords'],
+['z_time','Today is Sunday','今天星期天','jīntiān xīngqītiān','Monday to Saturday: 星期一 to 星期六.','time'],
+['z_time','When is your birthday?','你的生日是几月几号？','nǐ de shēngrì shì jǐ yuè jǐ hào?','','de'],
+['z_time','I was born in 2014','我是二零一四年出生的','wǒ shì èr líng yī sì nián chūshēng de','Years are read digit by digit.','time'],
+['z_time','I will go to China next year','我明年去中国','wǒ míngnián qù Zhōngguó','','time'],
+['z_time','I have studied Chinese for two years','我学了两年中文','wǒ xué le liǎng nián Zhōngwén','','le'],
+['z_food','What do you want to eat?','你想吃什么？','nǐ xiǎng chī shénme?','','modal'],
+['z_food','I want a bowl of noodles','我要一碗面条','wǒ yào yì wǎn miàntiáo','','measure'],
+['z_food','Do you want tea or juice?','你要茶还是果汁？','nǐ yào chá háishi guǒzhī?','还是 = or, in questions.','ne'],
+['z_food','This is delicious','这个很好吃','zhège hěn hǎochī'],
+['z_food','I do not eat spicy food','我不吃辣的','wǒ bù chī là de','','neg'],
+['z_food','I am full','我吃饱了','wǒ chī bǎo le','','le'],
+['z_food','Time to eat!','吃饭了！','chī fàn le!','What parents call out when a meal is ready.','le'],
+['z_food','Can you use chopsticks?','你会用筷子吗？','nǐ huì yòng kuàizi ma?','','modal'],
+['z_shop','How much is this?','这个多少钱？','zhège duōshao qián?','','qwords'],
+['z_shop','Ten yuan','十块钱','shí kuài qián','块 is the everyday word for yuan (元).'],
+['z_shop','That is too expensive','太贵了','tài guì le','','le'],
+['z_shop','Can it be a little cheaper?','能便宜一点儿吗？','néng piányi yìdiǎnr ma?','','modal'],
+['z_shop','I want to buy a gift for my mom','我想给妈妈买一个礼物','wǒ xiǎng gěi māma mǎi yí ge lǐwù','给 + person before the verb = for someone.','modal'],
+['z_shop','Do you have a red one?','有红色的吗？','yǒu hóngsè de ma?','','de'],
+['z_shop','I will take this one','我要这个','wǒ yào zhège','','modal'],
+['z_place','Where is the restroom?','洗手间在哪儿？','xǐshǒujiān zài nǎr?','哪儿 and 哪里 both mean where.','zai'],
+['z_place','Where do you live?','你住在哪儿？','nǐ zhù zài nǎr?','','zai'],
+['z_place','I live near the school','我住在学校附近','wǒ zhù zài xuéxiào fùjìn','','place'],
+['z_place','The bank is across from the supermarket','银行在超市对面','yínháng zài chāoshì duìmiàn','','place'],
+['z_place','Go straight, then turn left','一直走，然后左转','yìzhí zǒu, ránhòu zuǒ zhuǎn'],
+['z_place','Is it far from here?','离这儿远吗？','lí zhèr yuǎn ma?','离 = distance from.','shi'],
+['z_place','It is a ten-minute walk','走路十分钟','zǒulù shí fēnzhōng'],
+['z_place','There is a book on the table','桌子上有一本书','zhuōzi shang yǒu yì běn shū','','place'],
+['zw_num','one to five','一，二，三，四，五','yī, èr, sān, sì, wǔ'],
+['zw_num','six to ten','六，七，八，九，十','liù, qī, bā, jiǔ, shí'],
+['zw_num','eleven, twenty, ninety-nine','十一，二十，九十九','shíyī, èrshí, jiǔshíjiǔ','Built like ten-one, two-ten, nine-ten-nine.'],
+['zw_num','hundred, thousand, ten thousand','百，千，万','bǎi, qiān, wàn','Large numbers count in 万: 50,000 is 五万.'],
+['zw_num','zero','零','líng'],
+['zw_num','two (before a measure word)','两','liǎng','两个人, two people.','measure'],
+['zw_num','first, second','第一，第二','dì yī, dì èr'],
+['zw_num','half','半','bàn'],
+['zw_num','measure word: most things, people','个','ge','','measure'],
+['zw_num','measure word: books','本','běn','','measure'],
+['zw_num','measure word: pens, pencils','支','zhī','','measure'],
+['zw_num','measure word: paper, tickets, tables','张','zhāng','','measure'],
+['zw_num','measure word: cups, glasses','杯','bēi','','measure'],
+['zw_num','measure word: animals','只','zhī','一只猫, a cat.','measure'],
+['zw_num','measure word: clothes','件','jiàn','一件衣服, a piece of clothing.','measure'],
+['zw_people','dad, mom','爸爸，妈妈','bàba, māma'],
+['zw_people','older brother, older sister','哥哥，姐姐','gēge, jiějie'],
+['zw_people','younger brother, younger sister','弟弟，妹妹','dìdi, mèimei'],
+['zw_people','grandpa, grandma (dad\'s side)','爷爷，奶奶','yéye, nǎinai'],
+['zw_people','grandpa, grandma (mom\'s side)','外公，外婆','wàigōng, wàipó','In the north: 姥爷, 姥姥.'],
+['zw_people','son, daughter','儿子，女儿','érzi, nǚ\'ér'],
+['zw_people','friend','朋友','péngyou'],
+['zw_people','classmate','同学','tóngxué'],
+['zw_people','teacher, student','老师，学生','lǎoshī, xuésheng'],
+['zw_people','doctor','医生','yīshēng'],
+['zw_people','boy, girl','男孩，女孩','nánhái, nǚhái'],
+['zw_people','I, you, he, she','我，你，他，她','wǒ, nǐ, tā, tā','他 and 她 sound the same.'],
+['zw_people','we, you (plural), they','我们，你们，他们','wǒmen, nǐmen, tāmen'],
+['zw_people','person, people','人','rén'],
+['zw_school','school','学校','xuéxiào'],
+['zw_school','classroom','教室','jiàoshì'],
+['zw_school','book, pen','书，笔','shū, bǐ'],
+['zw_school','notebook','本子','běnzi'],
+['zw_school','homework','作业','zuòyè'],
+['zw_school','test, exam','考试','kǎoshì'],
+['zw_school','class, lesson','课','kè'],
+['zw_school','math','数学','shùxué'],
+['zw_school','Chinese (language)','中文','Zhōngwén','The school subject in China is 语文 (yǔwén).'],
+['zw_school','English (language)','英语','Yīngyǔ'],
+['zw_school','science, history','科学，历史','kēxué, lìshǐ'],
+['zw_school','PE, music, art','体育，音乐，美术','tǐyù, yīnyuè, měishù'],
+['zw_school','computer','电脑','diànnǎo'],
+['zw_school','grade (year in school)','年级','niánjí'],
+['zw_school','Chinese character, word','字，词','zì, cí'],
+['zw_school','question, problem','问题','wèntí'],
+['zw_school','library','图书馆','túshūguǎn'],
+['zw_verb','to be','是','shì','Links nouns, not adjectives.','shi'],
+['zw_verb','to have, there is','有','yǒu','Negated only with 没: 没有.','zai'],
+['zw_verb','to go, to come','去，来','qù, lái','Verbs never change: go, went, will go.','le'],
+['zw_verb','to eat, to drink','吃，喝','chī, hē'],
+['zw_verb','to look, read, watch','看','kàn'],
+['zw_verb','to listen, to speak','听，说','tīng, shuō'],
+['zw_verb','to read aloud, to write','读，写','dú, xiě'],
+['zw_verb','to study, to learn','学习','xuéxí'],
+['zw_verb','to do, to make','做','zuò'],
+['zw_verb','to buy, to sell','买，卖','mǎi, mài','Same sound, different tone.'],
+['zw_verb','to like, to love','喜欢，爱','xǐhuan, ài'],
+['zw_verb','to want to, to think','想','xiǎng','','modal'],
+['zw_verb','to know (a fact)','知道','zhīdào'],
+['zw_verb','to know (a person), to recognize','认识','rènshi'],
+['zw_verb','to feel, to think (opinion)','觉得','juéde','我觉得很难 = I think it is hard.'],
+['zw_verb','to live (somewhere)','住','zhù','','zai'],
+['zw_verb','to sleep, to get up','睡觉，起床','shuìjiào, qǐchuáng'],
+['zw_verb','to play, to have fun','玩','wán'],
+['zw_verb','to help','帮','bāng'],
+['zw_verb','to wait','等','děng'],
+['zw_verb','to begin','开始','kāishǐ'],
+['zw_verb','to go home','回家','huí jiā'],
+['zw_verb','can (know how), can (allowed)','会，可以','huì, kěyǐ','','modal'],
+['zw_adj','big, small','大，小','dà, xiǎo'],
+['zw_adj','many, few','多，少','duō, shǎo'],
+['zw_adj','good, bad','好，坏','hǎo, huài'],
+['zw_adj','tall, short (height)','高，矮','gāo, ǎi'],
+['zw_adj','long, short (length)','长，短','cháng, duǎn'],
+['zw_adj','fast, slow','快，慢','kuài, màn'],
+['zw_adj','new, old (things)','新，旧','xīn, jiù'],
+['zw_adj','old, young (people)','老，年轻','lǎo, niánqīng'],
+['zw_adj','cold, hot','冷，热','lěng, rè'],
+['zw_adj','busy, tired','忙，累','máng, lèi'],
+['zw_adj','hard, easy','难，容易','nán, róngyì'],
+['zw_adj','pretty','漂亮','piàoliang'],
+['zw_adj','interesting','有意思','yǒu yìsi'],
+['zw_adj','happy','高兴','gāoxìng'],
+['zw_adj','smart','聪明','cōngming'],
+['zw_adj','expensive, cheap','贵，便宜','guì, piányi'],
+['zw_time','today, tomorrow, yesterday','今天，明天，昨天','jīntiān, míngtiān, zuótiān','','time'],
+['zw_time','morning, noon, evening','早上，中午，晚上','zǎoshang, zhōngwǔ, wǎnshang'],
+['zw_time','now','现在','xiànzài'],
+['zw_time','before, after','以前，以后','yǐqián, yǐhòu'],
+['zw_time','year, month, day','年，月，日','nián, yuè, rì','In speech the day is usually 号 (hào).'],
+['zw_time','week, weekend','星期，周末','xīngqī, zhōumò'],
+['zw_time','o\'clock, minute, hour','点，分，小时','diǎn, fēn, xiǎoshí'],
+['zw_time','spring, summer, fall, winter','春天，夏天，秋天，冬天','chūntiān, xiàtiān, qiūtiān, dōngtiān'],
+['zw_time','birthday','生日','shēngrì'],
+['zw_time','every day','每天','měitiān'],
+['zw_time','already','已经','yǐjīng','Usually with 了: 我已经吃了.','le'],
+['zw_time','often','常常','chángcháng'],
+['zw_body','head','头','tóu'],
+['zw_body','eyes, ears','眼睛，耳朵','yǎnjing, ěrduo'],
+['zw_body','nose, mouth','鼻子，嘴','bízi, zuǐ'],
+['zw_body','hand, foot','手，脚','shǒu, jiǎo'],
+['zw_body','stomach, belly','肚子','dùzi','肚子疼 = stomachache.'],
+['zw_body','body, health','身体','shēntǐ'],
+['zw_animal','dog, cat','狗，猫','gǒu, māo'],
+['zw_animal','bird, fish','鸟，鱼','niǎo, yú','鱼 is also fish as food.'],
+['zw_animal','horse','马','mǎ'],
+['zw_animal','panda','熊猫','xióngmāo','Literally bear-cat.'],
+['zw_animal','tiger','老虎','lǎohǔ'],
+['zw_animal','rabbit','兔子','tùzi'],
+['zw_color','red, yellow','红色，黄色','hóngsè, huángsè'],
+['zw_color','blue, green','蓝色，绿色','lánsè, lǜsè'],
+['zw_color','white, black','白色，黑色','báisè, hēisè'],
+['zw_color','color','颜色','yánsè'],
+['zw_food','rice, noodles','米饭，面条','mǐfàn, miàntiáo'],
+['zw_food','dumplings, steamed buns','饺子，包子','jiǎozi, bāozi'],
+['zw_food','egg, meat','鸡蛋，肉','jīdàn, ròu'],
+['zw_food','vegetables, dish','菜','cài','Means both vegetables and a dish of food.'],
+['zw_food','fruit','水果','shuǐguǒ'],
+['zw_food','apple, banana','苹果，香蕉','píngguǒ, xiāngjiāo'],
+['zw_food','milk, water','牛奶，水','niúnǎi, shuǐ'],
+['zw_food','tea, juice','茶，果汁','chá, guǒzhī'],
+['zw_food','breakfast, lunch, dinner','早饭，午饭，晚饭','zǎofàn, wǔfàn, wǎnfàn'],
+['zw_food','delicious','好吃','hǎochī','Good to drink: 好喝.'],
+['zw_food','chopsticks','筷子','kuàizi'],
+['zw_place','home, family','家','jiā'],
+['zw_place','China, USA','中国，美国','Zhōngguó, Měiguó'],
+['zw_place','store, supermarket','商店，超市','shāngdiàn, chāoshì'],
+['zw_place','hospital, bank','医院，银行','yīyuàn, yínháng'],
+['zw_place','park, restaurant','公园，饭馆','gōngyuán, fànguǎn'],
+['zw_place','above, below','上面，下面','shàngmiàn, xiàmiàn','','place'],
+['zw_place','inside, outside','里面，外面','lǐmiàn, wàimiàn','','place'],
+['zw_place','in front, behind','前面，后面','qiánmiàn, hòumiàn','','place'],
+['zw_place','left side, right side','左边，右边','zuǒbian, yòubian','','place'],
+['zw_place','next to, across from','旁边，对面','pángbiān, duìmiàn','','place'],
+['zw_place','here, there','这儿，那儿','zhèr, nàr'],
+['zw_func','and (between nouns)','和','hé'],
+['zw_func','also, all','也，都','yě, dōu','Both go right before the verb: 我们都是学生.'],
+['zw_func','very, too, most','很，太，最','hěn, tài, zuì','','bi'],
+['zw_func','still, also','还','hái'],
+['zw_func','but','但是','dànshì','','conn'],
+['zw_func','because, so','因为，所以','yīnwèi, suǒyǐ','','conn'],
+['zw_func','if','如果','rúguǒ','','conn'],
+['zw_func','then, after that','然后','ránhòu'],
+['zw_func','or (statement), or (question)','或者，还是','huòzhě, háishi','','ne'],
+['zw_func','together','一起','yìqǐ'],
+['zw_func','again','再','zài'],
+['zw_func','question and suggestion words','吗，呢，吧','ma, ne, ba','','ne']
+];
+const TSETS=[
+['妈 麻 马 骂','mā má mǎ mà','mother, hemp, horse, scold'],
+['八 拔 把 爸','bā bá bǎ bà','eight, pull, handle, dad'],
+['衣 姨 椅 意','yī yí yǐ yì','clothes, aunt, chair, meaning'],
+['诗 十 使 是','shī shí shǐ shì','poem, ten, use, is'],
+['汤 糖 躺 烫','tāng táng tǎng tàng','soup, sugar, lie down, scalding'],
+['温 文 稳 问','wēn wén wěn wèn','warm, writing, steady, ask'],
+['通 同 统 痛','tōng tóng tǒng tòng','through, same, unite, pain'],
+['夫 服 府 父','fū fú fǔ fù','man, clothes, mansion, father'],
+['鸡 急 挤 记','jī jí jǐ jì','chicken, urgent, crowded, remember'],
+['七 骑 起 气','qī qí qǐ qì','seven, ride, rise, air'],
+['搭 答 打 大','dā dá dǎ dà','put up, answer, hit, big'],
+['锅 国 果 过','guō guó guǒ guò','pot, country, fruit, pass']
+];
+
 const LESSONS={
 es:[
 {id:'ser-estar',title:'To be: ser and estar',sum:'Two verbs for "to be" and when to use each one.',
@@ -695,6 +1003,79 @@ text:['In Spanish you do not like something; it pleases you. The thing is the su
 head:['to whom','gustar','doler'],rows:[['me (to me)','me gusta / gustan','me duele / duelen'],['le (to you, usted)','le gusta / gustan','le duele / duelen'],['nos (to us)','nos gusta / gustan','nos duele / duelen']],
 ex:[['Me duele aquí.','It hurts here.'],['Me duele la cabeza.','I have a headache.'],['¿Le gusta?','Do you like it?'],['Me gustan los tacos.','I like tacos.']],
 drill:[['My feet hurt: Me ___ los pies.',['duele','duelen'],1],['I like this color: Me ___ este color.',['gusta','gustan'],0],['Do you (usted) like the food? ¿___ gusta la comida?',['Me','Le','Nos'],1]]}
+],
+
+zh:[
+{id:'shi',title:'是 and 吗: basic sentences',sum:'Subject, verb, object, as in English. Add 吗 to ask.',
+text:['Chinese word order is subject, verb, object, as in English: 我是美国人 (I am American).','To ask a yes-or-no question, add 吗 (ma) to the end of a statement. Nothing else moves.','是 links two nouns but is not used before adjectives: say 我很好 (I am well), not 我是好. The 很 there is a light linking word, not really "very".'],
+head:['statement','question','meaning'],rows:[['你是学生','你是学生吗？','Are you a student?'],['他很高','他很高吗？','Is he tall?'],['你有哥哥','你有哥哥吗？','Do you have an older brother?']],
+ex:[['我是美国人','wǒ shì Měiguó rén','I am American.'],['你是学生吗？','nǐ shì xuésheng ma?','Are you a student?'],['我很好','wǒ hěn hǎo','I am well.']],
+drill:[['Make it a question: 你是学生 → 你是学生___？',['吗','是','了'],0],['"I am American":',['我是美国人','我美国人是','是我美国人'],0],['"I am well":',['我是好','我很好'],1]]},
+{id:'ne',title:'呢, 还是 and 吧',sum:'"And you?", "A or B?" and "let\'s".',
+text:['呢 (ne) after a noun bounces a question back: 我很好，你呢？ (I am fine, and you?).','还是 (háishi) means "or" in questions: 你要茶还是果汁？ In statements, "or" is 或者 (huòzhě).','吧 (ba) at the end turns a sentence into a suggestion: 我们走吧 (let\'s go).'],
+head:['word','use','example'],rows:[['呢 ne','and what about...?','你呢？'],['还是 háishi','or, in a question','茶还是果汁？'],['或者 huòzhě','or, in a statement','星期六或者星期天'],['吧 ba','suggestion','一起玩吧']],
+ex:[['我很好，你呢？','wǒ hěn hǎo, nǐ ne?','I am fine, and you?'],['你要茶还是果汁？','nǐ yào chá háishi guǒzhī?','Do you want tea or juice?'],['我们一起玩吧','wǒmen yìqǐ wán ba','Let\'s play together.']],
+drill:[['"And you?": 你___？',['呢','吗','吧'],0],['Tea or juice? 茶___果汁？',['还是','或者','和'],0],['"Let\'s go": 我们走___',['吧','呢','吗'],0]]},
+{id:'neg',title:'Not: 不 and 没',sum:'不 for now, habits and the future; 没 for the past and for 有.',
+text:['不 (bù) makes verbs and adjectives negative now or in the future: 我不懂 (I do not understand), 不贵 (not expensive).','没 (méi) negates the past and is the only way to negate 有: 我没去 (I did not go), 没有 (there is none, I do not have).','不 changes to bú before a 4th tone: 不是 bú shì, 不客气 bú kèqi.'],
+head:['','不 bù','没 méi'],rows:[['used for','now, habits, future, adjectives','past events, and 有'],['example','我不去 (I am not going)','我没去 (I did not go)'],['example','不喜欢 (do not like)','没有 (do not have)']],
+ex:[['我不懂','wǒ bù dǒng','I do not understand.'],['我还没做完','wǒ hái méi zuò wán','I have not finished yet.'],['我没有哥哥和弟弟','wǒ méiyǒu gēge hé dìdi','I do not have any brothers.']],
+drill:[['"I do not have": 我___有',['没','不'],0],['"Not expensive": ___贵',['不','没'],0],['"I did not go": 我___去',['没','不'],0]]},
+{id:'measure',title:'Measure words: 个, 本, 只, 张',sum:'A measure word goes between a number and a noun.',
+text:['You cannot say "one book" directly in Chinese. A measure word goes between the number (or 这 this, 那 that) and the noun: 一本书 (one book), 这只猫 (this cat).','个 (ge) is the all-purpose one; when unsure, use it. For "two" before a measure word say 两 (liǎng), not 二.'],
+head:['measure word','used for','example'],rows:[['个 ge','most things, people','一个学生'],['本 běn','books','一本书'],['支 zhī','pens, pencils','一支笔'],['张 zhāng','paper, tables, tickets','一张纸'],['只 zhī','animals','一只猫'],['件 jiàn','clothes','一件衣服'],['杯 bēi','cups','一杯茶'],['口 kǒu','family members','四口人']],
+ex:[['我有一个妹妹','wǒ yǒu yí ge mèimei','I have a younger sister.'],['桌子上有一本书','zhuōzi shang yǒu yì běn shū','There is a book on the table.'],['我家有四口人','wǒ jiā yǒu sì kǒu rén','There are four people in my family.']],
+drill:[['A book: 一___书',['本','张','只'],0],['A cat: 一___猫',['只','本','杯'],0],['"Two students": ___个学生',['两','二'],0]]},
+{id:'de',title:'的: my, your, and describing',sum:'的 links an owner or a description to a noun.',
+text:['Put 的 (de) between an owner and a thing: 我的书 (my book), 老师的笔 (the teacher\'s pen).','It also links a description to a noun: 红色的衣服 (red clothes), 很好的朋友 (a very good friend).','With close family and your own group, 的 is usually dropped: 我妈妈, 我们学校.'],
+head:['pattern','example','meaning'],rows:[['owner + 的 + thing','我的书','my book'],['person + 的 + thing','老师的笔','the teacher\'s pen'],['description + 的 + noun','红色的衣服','red clothes'],['family, 的 dropped','我妈妈','my mom']],
+ex:[['这是我的朋友','zhè shì wǒ de péngyou','This is my friend.'],['你的生日是几月几号？','nǐ de shēngrì shì jǐ yuè jǐ hào?','When is your birthday?'],['有红色的吗？','yǒu hóngsè de ma?','Do you have a red one?']],
+drill:[['"My book": 我___书',['的','得','地'],0],['"The teacher\'s pen":',['老师的笔','的老师笔','笔的老师'],0],['The natural way to say "my mom":',['我妈妈','妈妈我'],0]]},
+{id:'modal',title:'Want, can, may: 要, 想, 会, 可以, 能',sum:'The helper goes right before the verb and never changes.',
+text:['These helpers sit directly before the main verb: 我想去中国 (I would like to go to China).','要 is direct (want, will). 想 is softer (would like). 会 is a learned skill (can swim) and also "will probably" (明天会下雨). 可以 asks permission (may I). 能 means able to.'],
+head:['helper','meaning','example'],rows:[['要 yào','want, will','我要这个'],['想 xiǎng','would like to','我想去中国'],['会 huì','can (know how)','我会弹钢琴'],['可以 kěyǐ','may, allowed to','可以借你的笔吗？'],['能 néng','can (able to)','你明天能来吗？']],
+ex:[['我会弹钢琴','wǒ huì tán gāngqín','I can play the piano.'],['我可以借你的笔吗？','wǒ kěyǐ jiè nǐ de bǐ ma?','Can I borrow your pen?'],['你想跟我一起去看电影吗？','nǐ xiǎng gēn wǒ yìqǐ qù kàn diànyǐng ma?','Do you want to see a movie with me?']],
+drill:[['Asking permission: 我___借你的笔吗？',['可以','会','想'],0],['A skill: 我___游泳 (swim)',['会','可以','想'],0],['A wish: 我___去中国',['想','会'],0]]},
+{id:'qwords',title:'Question words stay in place',sum:'什么, 哪儿, 谁, 几: put them where the answer would go.',
+text:['English moves question words to the front. Chinese leaves them where the answer goes: 你叫什么名字？ is literally "you are called what name?". Do not add 吗 to these questions.','几 asks about small numbers, roughly under ten, and ages of children. 多少 asks about any amount, including prices.'],
+head:['word','meaning','example'],rows:[['什么 shénme','what','你叫什么名字？'],['哪儿 nǎr','where','你住在哪儿？'],['谁 shéi','who','他是谁？'],['几 jǐ','how many (small)','你几岁了？'],['多少 duōshao','how much, how many','多少钱？'],['什么时候','when','什么时候考试？'],['怎么 zěnme','how','这个字怎么写？'],['怎么样','how is it','天气怎么样？'],['为什么','why','你为什么不去？']],
+ex:[['你叫什么名字？','nǐ jiào shénme míngzi?','What is your name?'],['你住在哪儿？','nǐ zhù zài nǎr?','Where do you live?'],['你几岁了？','nǐ jǐ suì le?','How old are you?']],
+drill:[['"Who is he?": 他是___？',['谁','什么','哪儿'],0],['"How old are you?" to a child: 你___岁了？',['几','多少'],0],['Should 你叫什么名字？ take 吗 at the end?',['No, question words do not take 吗','Yes'],0]]},
+{id:'zai',title:'在: at a place, and doing right now',sum:'在 + place says where; 在 + verb says it is happening now.',
+text:['在 (zài) says where someone or something is: 我在家 (I am at home), 你住在哪儿？ (where do you live?).','Before a verb, 在 means the action is happening right now: 我在看电视 (I am watching TV). 正在 makes it stronger: 他正在吃饭.','有 (yǒu) means "have" and "there is"; negate it only with 没: 没有.'],
+head:['pattern','example','meaning'],rows:[['在 + place','我在学校','I am at school'],['verb + 在 + place','住在北京','live in Beijing'],['在 + place + verb','在家吃早饭','eat breakfast at home'],['在 + verb','在看电视','watching TV right now'],['place + 有 + thing','这儿有一个公园','there is a park here']],
+ex:[['你在做什么？','nǐ zài zuò shénme?','What are you doing?'],['我在家吃早饭','wǒ zài jiā chī zǎofàn','I eat breakfast at home.'],['我奶奶住在北京','wǒ nǎinai zhù zài Běijīng','My grandma lives in Beijing.']],
+drill:[['"I am watching TV": 我___看电视',['在','有','是'],0],['"Where do you live?": 你住___哪儿？',['在','有'],0],['"There is no park": ___公园',['没有','不有'],0]]},
+{id:'le',title:'了 and 过: done, changed, ever',sum:'Verbs never change form. 了 marks done or changed; 过 marks experience.',
+text:['Chinese verbs have one form: 去 means go, went and will go. Time words like 昨天 or 明年 say when.','了 (le) after a verb or at the end of a sentence shows that something happened or changed: 我吃饱了 (I am full now), 下雨了 (it started raining).','过 (guo) after a verb means "have ever done": 我去过中国 (I have been to China). Negate both with 没 and drop 了: 我没去 (I did not go).'],
+head:['form','example','meaning'],rows:[['verb alone','我去学校','I go to school'],['verb + 了','我做完作业了','I finished my homework'],['sentence + 了','下雨了','It is raining now'],['verb + 过','我去过中国','I have been to China'],['没 + verb','我没去','I did not go']],
+ex:[['你做完作业了吗？','nǐ zuò wán zuòyè le ma?','Did you finish your homework?'],['我去过中国','wǒ qù guo Zhōngguó','I have been to China.'],['我学了两年中文','wǒ xué le liǎng nián Zhōngwén','I have studied Chinese for two years.']],
+drill:[['"I have been to Beijing": 我去___北京',['过','了','在'],0],['"I did not eat": 我___吃',['没','不'],0],['"It started snowing": 下雪___',['了','过','吗'],0]]},
+{id:'time',title:'Time words come early',sum:'"When" goes before the verb; dates go from big to small.',
+text:['English puts time at the end ("I get up at seven"). Chinese puts it before the verb, either first or right after the subject: 我七点起床 or 七点我起床.','Dates and times run from largest to smallest: year, month, day, weekday, then time of day: 2026年12月13日，星期天，上午九点.'],
+head:['English','Chinese word order','Chinese'],rows:[['I get up at seven','I seven o\'clock get up','我七点起床'],['We have a test tomorrow','We tomorrow have test','我们明天有考试'],['December 13, 2026','2026 year 12 month 13 day','2026年12月13日'],['9 a.m. on Sunday','Sunday morning 9 o\'clock','星期天上午九点']],
+ex:[['我每天七点起床','wǒ měitiān qī diǎn qǐchuáng','I get up at seven every day.'],['放学以后我做作业','fàngxué yǐhòu wǒ zuò zuòyè','After school I do my homework.'],['今天十二月十三号','jīntiān shí\'èr yuè shísān hào','Today is December thirteenth.']],
+drill:[['"I go to bed at ten":',['我十点睡觉','我睡觉十点'],0],['The right date order:',['2026年12月13日','13日12月2026年'],0],['"I go tomorrow":',['我明天去','我去明天'],0]]},
+{id:'bi',title:'Comparing: 比, 没有, 最',sum:'A 比 B + adjective; A 没有 B + adjective; 最 = most.',
+text:['To say A is more than B: A 比 B + adjective: 今天比昨天冷 (today is colder than yesterday). Do not add 很 in this pattern.','To say A is not as ... as B: A 没有 B + adjective: 我没有哥哥高 (I am not as tall as my brother).','最 (zuì) before an adjective or verb means "most": 我最喜欢数学 (I like math best).'],
+head:['pattern','example','meaning'],rows:[['A 比 B + adj','他比我高','He is taller than me'],['A 比 B + adj + amount','他比我高一点儿','He is a bit taller than me'],['A 没有 B + adj','我没有他高','I am not as tall as him'],['最 + adj or verb','最好','the best']],
+ex:[['今天比昨天冷','jīntiān bǐ zuótiān lěng','Today is colder than yesterday.'],['我最喜欢数学','wǒ zuì xǐhuan shùxué','I like math best.'],['我没有哥哥高','wǒ méiyǒu gēge gāo','I am not as tall as my older brother.']],
+drill:[['"He is taller than me": 他___我高',['比','没有','最'],0],['Which is correct?',['今天比昨天冷','今天比昨天很冷'],0],['"I like math best": 我___喜欢数学',['最','比','很'],0]]},
+{id:'dede',title:'How well: verb + 得 + description',sum:'他跑得很快: 得 describes how an action is done.',
+text:['To say how well or how fast someone does something, put 得 (de) after the verb, then the description: 他跑得很快 (he runs fast).','If the verb has an object, say the verb twice: 她唱歌唱得很好 (she sings well).','This 得 sounds the same as 的 but is written differently.'],
+head:['pattern','example','meaning'],rows:[['verb + 得 + adj','跑得快','runs fast'],['verb + 得 + 很 + adj','说得很好','speaks very well'],['verb + 得 + 不 + adj','写得不好','does not write well'],['verb object verb + 得','说中文说得很好','speaks Chinese well']],
+ex:[['他跑得很快','tā pǎo de hěn kuài','He runs fast.'],['她唱歌唱得很好','tā chàng gē chàng de hěn hǎo','She sings really well.'],['你中文说得真好！','nǐ Zhōngwén shuō de zhēn hǎo!','You speak Chinese really well!']],
+drill:[['"He runs fast": 他跑___很快',['得','的','了'],0],['"She writes well":',['她写得很好','她写很好得'],0],['"Speaks Chinese well":',['说中文说得很好','说得中文很好'],0]]},
+{id:'place',title:'Where things are: 上, 里, 旁边',sum:'Noun + position word: 桌子上 (on the table), 书包里 (in the bag).',
+text:['Position words come after the noun, the reverse of English: 桌子上 is "table on", meaning on the table.','Use them with 在 to say where something is (书在桌子上, the book is on the table) or with 有 to say what is there (桌子上有一本书, there is a book on the table).'],
+head:['word','meaning','example'],rows:[['上, 上面','on, above','桌子上'],['下, 下面','under, below','椅子下面'],['里, 里面','inside','书包里'],['外面','outside','学校外面'],['前面, 后面','in front, behind','教室前面'],['旁边','next to','银行旁边'],['对面','across from','超市对面'],['附近','nearby','学校附近']],
+ex:[['桌子上有一本书','zhuōzi shang yǒu yì běn shū','There is a book on the table.'],['图书馆在体育馆旁边','túshūguǎn zài tǐyùguǎn pángbiān','The library is next to the gym.'],['我住在学校附近','wǒ zhù zài xuéxiào fùjìn','I live near the school.']],
+drill:[['"In the bag": 书包___',['里','上','前'],0],['"The book is on the table":',['书在桌子上','书在上桌子'],0],['"There is a cat under the chair": 椅子下面___一只猫',['有','在','是'],0]]},
+{id:'conn',title:'Linking ideas: 因为…所以, 虽然…但是, 如果…就',sum:'Paired connectors that build longer sentences.',
+text:['Chinese often uses connectors in pairs, one in each half of the sentence. In speech one half is sometimes dropped.','Two more patterns students use a lot: 一边…一边… (doing two things at once) and 越来越… (more and more).'],
+head:['pattern','meaning','example'],rows:[['因为…所以…','because... so...','因为下雨，所以我不去'],['虽然…但是…','although...','虽然很难，但是很有意思'],['如果…就…','if... then...','如果你有时间，就来吧'],['一边…一边…','while doing...','一边吃饭一边看电视'],['越来越…','more and more...','越来越冷']],
+ex:[['因为要考试，所以我很紧张','yīnwèi yào kǎoshì, suǒyǐ wǒ hěn jǐnzhāng','Because there is a test, I am nervous.'],['中文有点儿难，但是很有意思','Zhōngwén yǒudiǎnr nán, dànshì hěn yǒu yìsi','Chinese is a bit hard, but very interesting.'],['天气越来越暖和了','tiānqì yuè lái yuè nuǎnhuo le','It is getting warmer and warmer.']],
+drill:[['因为下雨，___我不去',['所以','但是','就'],0],['虽然很难，___很有意思',['但是','所以','如果'],0],['如果你有时间，___来吧',['就','所以','但是'],0]]}
 ],
 ja:[
 {id:'desu',title:'X は Y です: the basic sentence',sum:'Topic, then comment, then です. Add か to ask.',
@@ -737,9 +1118,10 @@ drill:[['It was delicious: おいし___です',['かった','くない','い'],0
 const hid=s=>{let h=5381;for(const ch of s)h=((h*33)^ch.codePointAt(0))>>>0;return h.toString(36)};
 const DECK={
  es:ES.map(([c,en,t,n,g])=>({id:hid(t),c,en,t,k:t,r:'',n:n||'',g:g||''})),
- ja:JA.map(([c,en,t,k,r,n,g])=>({id:hid(t),c,en,t,k,r,n:n||'',g:g||''}))
+ ja:JA.map(([c,en,t,k,r,n,g])=>({id:hid(t),c,en,t,k,r,n:n||'',g:g||''})),
+ zh:ZH.map(([c,en,t,k,n,g])=>({id:hid(t),c,en,t,k,r:'',n:n||'',g:g||''}))
 };
-const LNAME={es:'Spanish',ja:'Japanese'};
+const LNAME={es:'Spanish',ja:'Japanese',zh:'Chinese'};
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 const DAY=864e5, IV=[0,1,2,4,8,16,32,64,120];
 const KEY='phrasecards.v1';
@@ -748,11 +1130,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 
-const DEF={v:1,cards:{es:{},ja:{}},les:{es:{},ja:{}},kana:{},set:{lang:'es',mode:'cards',dir:'en',roma:true,newPer:10,cats:{es:[],ja:[]},voice:{es:'',ja:''},kscript:'h',kview:'chart',kset:['a','ka']}};
+const DEF={v:1,cards:{es:{},ja:{},zh:{}},les:{es:{},ja:{},zh:{}},kana:{},tone:{},set:{lang:'es',mode:'cards',dir:'en',roma:true,newPer:10,cats:{es:[],ja:[],zh:[]},voice:{es:'',ja:'',zh:''},tview:'chart',kscript:'h',kview:'chart',kset:['a','ka']}};
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!S.cards){S=JSON.parse(JSON.stringify(DEF))}
-S.les=S.les||{es:{},ja:{}};S.kana=S.kana||{};S.set=Object.assign({},DEF.set,S.set||{});
+S.les=S.les||{es:{},ja:{}};S.kana=S.kana||{};S.tone=S.tone||{};
+for(const l of ['es','ja','zh']){S.cards[l]=S.cards[l]||{};S.les[l]=S.les[l]||{};S.set.cats[l]=S.set.cats[l]||[];S.set.voice[l]=S.set.voice[l]||''}S.set=Object.assign({},DEF.set,S.set||{});
 const L=()=>S.set.lang;
 
 // ---------- sync ----------
@@ -763,18 +1146,19 @@ function save(){saveLocal();dirty=true;if(ready){clearTimeout(timer);timer=setTi
 async function push(){
  if(!docRef||!ready||busy||!dirty)return;
  busy=true;dirty=false;
- try{await docRef.set({cards:S.cards,les:S.les,kana:S.kana,at:Date.now()});setSync('Progress synced to your account.')}
+ try{await docRef.set({cards:S.cards,les:S.les,kana:S.kana,tone:S.tone,at:Date.now()});setSync('Progress synced to your account.')}
  catch(e){dirty=true;setSync('Could not sync just now; progress is kept on this device.')}
  busy=false; if(dirty){clearTimeout(timer);timer=setTimeout(push,3000)}
 }
 function merge(r){
  if(!r)return;
- for(const l of ['es','ja']){
+ for(const l of ['es','ja','zh']){
   const a=S.cards[l]||(S.cards[l]={}),b=(r.cards&&r.cards[l])||{};
   for(const id in b){if(!a[id]||(b[id].u||0)>(a[id].u||0))a[id]=Object.assign({},b[id])}
   const la=S.les[l]||(S.les[l]={}),lb=(r.les&&r.les[l])||{};
   for(const id in lb){if(la[id]==null||lb[id]>la[id])la[id]=lb[id]}
  }
+ const ta=r.tone||{};for(const t in ta){if(!S.tone[t]||(ta[t].n||0)>(S.tone[t].n||0))S.tone[t]=Object.assign({},ta[t])}
  const ka=r.kana||{};for(const id in ka){if(!S.kana[id]||(ka[id].u||0)>(S.kana[id].u||0))S.kana[id]=Object.assign({},ka[id])}
  saveLocal();
 }
@@ -794,9 +1178,9 @@ function merge(r){
 // ---------- audio ----------
 let tts=null, voices=[];
 (async()=>{try{if(window.claude)tts=await claude.use('tts')}catch(e){}setTimeout(audioInfo,0)})();
-const voicesFor=l=>voices.filter(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(l));
+const voicesFor=l=>{const v=voices.filter(x=>x.lang&&x.lang.toLowerCase().replace('_','-').startsWith(l));return l==='zh'?v.filter(x=>!/hk|yue/i.test(x.lang)):v};
 function loadVoices(){try{voices=window.speechSynthesis?speechSynthesis.getVoices():[]}catch(e){voices=[]}fillVoices()}
-function pickVoice(l){const vs=voicesFor(l),w=S.set.voice[l];return vs.find(v=>v.name===w)||(l==='es'&&(vs.find(v=>/es.mx/i.test(v.lang))||vs.find(v=>/es.us/i.test(v.lang))))||vs[0]||null}
+function pickVoice(l){const vs=voicesFor(l),w=S.set.voice[l];return vs.find(v=>v.name===w)||(l==='es'&&(vs.find(v=>/es.mx/i.test(v.lang))||vs.find(v=>/es.us/i.test(v.lang))))||(l==='zh'&&vs.find(v=>/zh.cn/i.test(v.lang)))||vs[0]||null}
 let speakTok=0;
 function phoneSpeak(text,slow,onfail){
  const l=L(),v=pickVoice(l),ss=window.speechSynthesis;
@@ -805,7 +1189,7 @@ function phoneSpeak(text,slow,onfail){
   if(ss.speaking||ss.pending)ss.cancel();
   try{ss.resume()}catch(e){}
   const u=new SpeechSynthesisUtterance(text);
-  if(v)u.voice=v;u.lang=v?v.lang:(l==='es'?'es-MX':'ja-JP');u.rate=slow?0.5:0.9;u.volume=1;
+  if(v)u.voice=v;u.lang=v?v.lang:({es:'es-MX',ja:'ja-JP',zh:'zh-CN'}[l]);u.rate=slow?0.5:0.9;u.volume=1;
   let started=false;const tok=++speakTok;
   u.onstart=()=>{started=true};
   u.onerror=e=>{if(!started&&tok===speakTok&&e.error!=='interrupted'&&e.error!=='canceled'){speakTok++;onfail()}};
@@ -835,6 +1219,7 @@ function r2k(w){
 let ROMAP=null;
 function slowText(t){
  const l=L();
+ if(l==='zh'){try{const w=[...new Intl.Segmenter('zh',{granularity:'word'}).segment(t)].filter(x=>x.isWordLike).map(x=>x.segment);if(w.length>1)return w.join('\uff0c');const one=Array.from(w[0]||'');if(one.length>1)return one.join('\uff0c')}catch(e){}return t}
  if(l==='ja'){
   if(!ROMAP){ROMAP={};DECK.ja.forEach(c=>{ROMAP[c.t]=c.r;ROMAP[c.k]=c.r});LESSONS.ja.forEach(x=>x.ex.forEach(e=>{ROMAP[e[0]]=e[1]}))}
   const r=ROMAP[t];
@@ -858,7 +1243,7 @@ function say(text,slow){
 function flash(t){const s=$('#stats');s.textContent=t}
 
 // ---------- spaced repetition ----------
-let q=[], revealed=false;
+let q=[], revealed=false, chipsOpen=false;
 function pool(){const sel=S.set.cats[L()];return DECK[L()].filter(c=>!sel.length||sel.includes(c.c))}
 function buildQueue(){
  const now=Date.now(),cs=S.cards[L()],p=pool();
@@ -882,6 +1267,7 @@ const hira=s=>s.replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x
 const jaN=s=>hira(s.normalize('NFKC')).replace(/[\s、。,.!?・「」…ー~\-]/g,'');
 const roN=s=>deacc(s).replace(/[^a-z]/g,'').replace(/ou/g,'o').replace(/oo/g,'o').replace(/uu/g,'u').replace(/ee/g,'e').replace(/ii/g,'i');
 function score(c,said){
+ if(L()==='zh'){const zN=x=>x.normalize('NFKC').replace(/[\s\p{P}]/gu,''),pN=x=>deacc(x).replace(/[^a-z]/g,'');let v=ratio(zN(said),zN(c.t));const pp=pN(said);if(pp.length>1)v=Math.max(v,ratio(pp,pN(c.k)));return v}
  if(L()==='es')return ratio(esWords(said).join(' '),esWords(c.t).join(' '));
  const a=jaN(said);let s=Math.max(ratio(a,jaN(c.t)),ratio(a,jaN(c.k)));
  const r=roN(said);if(r.length>1)s=Math.max(s,ratio(r,roN(c.r)));
@@ -891,6 +1277,7 @@ function score(c,said){
 // ---------- rendering ----------
 const stage=$('#stage');
 function targetHTML(c){
+ if(L()==='zh')return `<div class="target" lang="zh">${esc(c.t)}</div>${S.set.roma?`<div class="kana">${esc(c.k)}</div>`:''}`;
  if(L()==='ja')return `<div class="target" lang="ja">${esc(c.t)}</div>${c.k!==c.t?`<div class="kana" lang="ja">${esc(c.k)}</div>`:''}${S.set.roma?`<div class="roma">${esc(c.r)}</div>`:''}`;
  return `<div class="target" lang="es">${esc(c.t)}</div>`;
 }
@@ -900,12 +1287,13 @@ const audioHTML=`<div class="audio"><button class="btn" data-act="play">${ICON}P
 
 function renderChips(){
  const el=$('#chips');
- if(S.set.mode==='grammar'||S.set.mode==='kana'){el.hidden=true;return}
+ if(S.set.mode==='grammar'||S.set.mode==='kana'||S.set.mode==='tones'){el.hidden=true;return}
  el.hidden=false;
  const sel=S.set.cats[L()],have=[...new Set(DECK[L()].map(c=>c.c))];
  const chip=k=>`<button class="chip" data-cat="${k}" aria-pressed="${sel.includes(k)}">${esc(CATS[k].replace(' words',''))}</button>`;
- const W=['wcore','wverb','wdesc','whouse','wmenu','wingr'],ph=have.filter(k=>!W.includes(k)),wd=have.filter(k=>W.includes(k));
- el.innerHTML=`<div class="cgrp"><span class="cgl">Phrases</span><button class="chip" data-cat="" aria-pressed="${!sel.length}">All</button>${ph.map(chip).join('')}</div><div class="cgrp"><span class="cgl">Words</span>${wd.map(chip).join('')}</div>`;
+ const W=['wcore','wverb','wdesc','whouse','wmenu','wingr'],isW=k=>W.includes(k)||k.startsWith('zw_'),ph=have.filter(k=>!isW(k)),wd=have.filter(k=>isW(k));
+ const label=sel.length?sel.map(k=>CATS[k].replace(' words','')).join(', '):'All topics';
+ el.innerHTML=`<details class="topics"${chipsOpen?' open':''}><summary><span class="cgl">Topics</span><span class="tsel">${esc(label)}</span><span class="tchg">${chipsOpen?'Done':'Change'}</span></summary><div class="cgrp"><span class="cgl">Phrases</span><button class="chip" data-cat="" aria-pressed="${!sel.length}">All</button>${ph.map(chip).join('')}</div><div class="cgrp"><span class="cgl">Words</span>${wd.map(chip).join('')}</div></details>`;
 }
 function nextDueText(){
  const cs=S.cards[L()],now=Date.now();let m=Infinity;
@@ -950,8 +1338,8 @@ function nextSpeak(){
 }
 function renderSpeak(){
  if(!sc)nextSpeak();
- const c=sc,ja=L()==='ja',hide=S.set.memory&&!spPeek&&!res;
- const hint=ja?'Tap the box, switch your keyboard to Japanese with the globe key, tap the keyboard microphone and say it. Typing kana or romaji also works.':'Tap the box, switch your keyboard to Spanish with the globe key, tap the keyboard microphone and say it. Or type it.';
+ const c=sc,ja=L()!=='es',hide=S.set.memory&&!spPeek&&!res;
+ const hint=L()==='zh'?'Tap the box, switch your keyboard to Chinese (Pinyin) with the globe key, tap the keyboard microphone and say it. Typing pinyin without tone marks also works.':ja?'Tap the box, switch your keyboard to Japanese with the globe key, tap the keyboard microphone and say it. Typing kana or romaji also works.':'Tap the box, switch your keyboard to Spanish with the globe key, tap the keyboard microphone and say it. Or type it.';
  let out='';
  if(res!==null){
   const pct=Math.round(res*100);
@@ -975,14 +1363,14 @@ let lesson=null,dAns={};
 function renderGrammar(){
  const Ls=LESSONS[L()],done=S.les[L()]||{};
  if(!lesson){
-  stage.innerHTML=`<p class="roma" style="margin:14px 0 0">Short lessons on the verb forms used in your cards. Each ends with a quick check.${L()==='ja'?' New to Japanese writing? Learn the letters in the Kana tab first.':''}</p><div class="lessons">${Ls.map(x=>`<button class="lesson" data-act="lesson" data-id="${x.id}"><span class="lt"><b>${esc(x.title)}</b><span>${esc(x.sum)}</span></span>${done[x.id]!=null?`<span class="lb">${done[x.id]}/${x.drill.length}</span>`:''}</button>`).join('')}</div>`;
+  stage.innerHTML=`<p class="roma" style="margin:14px 0 0">Short lessons on the verb forms used in your cards. Each ends with a quick check.${L()==='ja'?' New to Japanese writing? Learn the letters in the Kana tab first.':L()==='zh'?' These lessons cover the core patterns of school Chinese, roughly in teaching order. Verbs never change form, so most lessons are about word order and small helper words. Practice tones in the Tones tab.':''}</p><div class="lessons">${Ls.map(x=>`<button class="lesson" data-act="lesson" data-id="${x.id}"><span class="lt"><b>${esc(x.title)}</b><span>${esc(x.sum)}</span></span>${done[x.id]!=null?`<span class="lb">${done[x.id]}/${x.drill.length}</span>`:''}</button>`).join('')}</div>`;
   return;
  }
- const x=Ls.find(y=>y.id===lesson),ja=L()==='ja';
+ const x=Ls.find(y=>y.id===lesson),ja=L()!=='es';
  const n=x.drill.length,answeredAll=Object.keys(dAns).length===n,right=x.drill.filter((d,i)=>dAns[i]===d[2]).length;
  stage.innerHTML=`<button class="back" data-act="lessons">‹ All lessons</button><article class="card lessonv">
  <h2>${esc(x.title)}</h2>${x.text.map(p=>`<p>${esc(p)}</p>`).join('')}
- <div class="scroll"><table><thead><tr>${x.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(r=>`<tr>${r.map(c=>`<td lang="${ja?'ja':'es'}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <div class="scroll"><table><thead><tr>${x.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(r=>`<tr>${r.map(c=>`<td lang="${L()}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
  <h3>Examples</h3><ul class="exs">${x.ex.map((e,i)=>`<li><button class="mini" data-act="sayx" data-i="${i}" aria-label="Play example">${ICON}</button><div><div class="ext" lang="${L()}">${esc(e[0])}</div>${ja&&S.set.roma?`<div class="roma">${esc(e[1])}</div>`:''}<div class="exe">${esc(ja?e[2]:e[1])}</div></div></li>`).join('')}</ul>
  <h3>Check yourself</h3>${x.drill.map((d,i)=>`<div class="dq"><p>${esc(d[0])}</p><div class="dopts">${d[1].map((o,j)=>{const a=dAns[i];const cls=a==null?'':(j===d[2]?'ok':(j===a?'no':''));return `<button class="btn opt ${cls}" data-act="dpick" data-q="${i}" data-j="${j}" ${a!=null?'disabled':''}>${esc(o)}</button>`}).join('')}</div></div>`).join('')}
  ${answeredAll?`<p class="verdict">${right} of ${n} right.</p><div class="audio"><button class="btn" data-act="dretry">Try again</button><button class="btn pri" data-act="practice">Practice these cards</button></div>`:''}
@@ -1150,16 +1538,57 @@ function kAct(a,b){
  return false;
 }
 
+// ---------- tones (Chinese) ----------
+const TONEINFO=[
+{name:'1st tone: high and level',tip:'Hold it steady, like singing one high note.',p:[5,5]},
+{name:'2nd tone: rising',tip:'Goes up, like asking "huh?"',p:[3,5]},
+{name:'3rd tone: low and dipping',tip:'Dips low; in speech often just low and short.',p:[2,1,4]},
+{name:'4th tone: sharp fall',tip:'Falls fast, like a firm "No!"',p:[5,1]}
+];
+let tq=null,tses={ok:0,n:0};
+function toneSVG(pts){const w=56,h=36,d=pts.map((v,i)=>`${4+i*(w-8)/(pts.length-1)},${h-4-(v-1)*(h-8)/4}`).join(' ');return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${d}" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+function toneTop(){const v=S.set.tview,b=(val,l)=>`<button class="chip" data-act="tnview" data-v="${val}" aria-pressed="${val===v}">${l}</button>`;return `<div class="ktop"><div class="cgrp">${b('chart','Tone chart')}${b('quiz','Tone quiz')}</div></div>`}
+function renderTChart(){
+ const C=TSETS[0][0].split(' '),P=TSETS[0][1].split(' '),M=TSETS[0][2].split(', ');
+ stage.innerHTML=toneTop()+`<p class="roma" style="margin:10px 0">Mandarin has four tones plus a light neutral tone. The same syllable with a different tone is a different word. Tap to hear each one.</p>
+ <div class="tgrid">${TONEINFO.map((t,i)=>`<button class="tcard" data-act="tnsay" data-t="${C[i]}"><span class="tpy">${esc(P[i])}</span>${toneSVG(t.p)}<b>${esc(t.name)}</b><span>${esc(t.tip)}</span><span lang="zh" class="tch">${C[i]} = ${esc(M[i])}</span></button>`).join('')}</div>
+ <h3 class="kh">Hear the difference: same sound, four tones</h3>
+ <div class="tsets">${TSETS.map(s=>{const c=s[0].split(' '),p=s[1].split(' ');return `<div class="tset">${c.map((ch,i)=>`<button class="kc" data-act="tnsay" data-t="${ch}"><span class="kg" lang="zh">${ch}</span><span class="kr">${esc(p[i])}</span></button>`).join('')}<span class="tmean">${esc(s[2])}</span></div>`}).join('')}</div>
+ <h3 class="kh">Tone changes in real speech</h3>
+ <ul class="trules"><li>Two 3rd tones in a row: the first becomes 2nd. 你好 nǐ hǎo is said ní hǎo.</li><li>不 bù becomes bú before a 4th tone: 不是 bú shì, 不要 bú yào.</li><li>一 yī becomes yí before a 4th tone and yì before the others: 一个 yí ge, 一张 yì zhāng.</li><li>Neutral tone is short and light, with no mark: 谢谢 xièxie, 吗 ma.</li></ul>`;
+}
+function nextTone(){const s=pick(TSETS),i=Math.floor(Math.random()*4);tq={s,i,ch:s[0].split(' ')[i],picked:-1}}
+function renderTQuiz(){
+ if(!tq)nextTone();
+ const q=tq,C=q.s[0].split(' '),P=q.s[1].split(' '),M=q.s[2].split(', '),done=q.picked>=0;
+ const acc=[1,2,3,4].map(n=>{const o=S.tone[n];return o&&o.n?`Tone ${n}: ${Math.round(100*o.r/o.n)}%`:`Tone ${n}: -`}).join(' · ');
+ stage.innerHTML=toneTop()+`<div class="card"><div class="cat">Which tone did you hear?</div>
+ <div class="audio center"><button class="big" data-act="tnplay" aria-label="Play the syllable">${ICON}</button></div>
+ <div class="opts k2">${P.map((py,j)=>{const cls=done?(j===q.i?'ok':(j===q.picked?'no':'')):'';return `<button class="btn opt kro ${cls}" data-act="tnopt" data-i="${j}" ${done?'disabled':''}>${esc(py)}<small style="display:block;font-weight:400;font-size:12px">tone ${j+1}</small></button>`}).join('')}</div>
+ ${done?`<div class="kdet"><div class="kbig sm" lang="zh">${esc(C[q.i])}</div><div><div class="verdict">${esc(P[q.i])}</div><div class="note">${esc(M[q.i])} · ${esc(TONEINFO[q.i].name)}</div><div class="audio">${C.map((ch,j)=>`<button class="btn" data-act="tnsay" data-t="${ch}" lang="zh">${ch} ${esc(P[j])}</button>`).join('')}</div></div></div><button class="btn pri" data-act="tnnext">Next</button>`:''}
+ <p class="sync">Your accuracy so far: ${acc}</p></div>`;
+}
+function renderTones(){if(S.set.tview==='quiz')renderTQuiz();else renderTChart()}
+function tAct(a,b){
+ if(a==='tnview'){S.set.tview=b.dataset.v;saveLocal();render();if(S.set.tview==='quiz'&&tq&&tq.picked<0)say(tq.ch);return true}
+ if(a==='tnsay'){say(b.dataset.t);return true}
+ if(a==='tnplay'){if(tq)say(tq.ch);return true}
+ if(a==='tnopt'){if(tq.picked>=0)return true;tq.picked=+b.dataset.i;const ok=tq.picked===tq.i,o=Object.assign({r:0,n:0},S.tone[tq.i+1]);o.n++;if(ok)o.r++;S.tone[tq.i+1]=o;tses.n++;if(ok)tses.ok++;save();render();return true}
+ if(a==='tnnext'){nextTone();render();say(tq.ch);return true}
+ return false;
+}
+
 function renderStats(){
  const s=$('#stats'),m=S.set.mode;
  if(m==='cards'){const cs=S.cards[L()],p=pool(),now=Date.now();const due=p.filter(x=>cs[x.id]&&cs[x.id].due<=now).length,nw=p.filter(x=>!cs[x.id]).length,lr=p.filter(x=>cs[x.id]&&cs[x.id].b>=2).length;s.textContent=`${due} due · ${nw} not started · ${lr} of ${p.length} learned`}
  else if(m==='listen')s.textContent=lt.n?`${lt.ok} of ${lt.n} right this session. Misses come back in Cards.`:'Tap the big button to hear the phrase again.';
  else if(m==='speak')s.textContent=st.n?`Average match this session: ${Math.round(st.sum/st.n)}%`:'The score shows how well the phone understood you, a good proxy for clear pronunciation.';
+ else if(m==='tones')s.textContent=tses.n?`${tses.ok} of ${tses.n} right this session. Tones 2 and 3 are the usual mix-up.`:'Use headphones or a quiet room: tones are easier to hear clearly.';
  else if(m==='kana'){const it=KI[S.set.kscript],kn=it.filter(x=>klv(x)===3).length;s.textContent=`${kn} of ${it.length} ${S.set.kscript==='h'?'hiragana':'katakana'} known`+(S.set.kview==='cards'?` \u00b7 ${KI[S.set.kscript].filter(x=>S.kana[x.id]&&S.kana[x.id].due&&S.kana[x.id].due<=Date.now()).length} due`:'')+(kses.n?` \u00b7 quiz: ${kses.ok} of ${kses.n} right this session`:'')}
  else s.textContent='';
 }
 function renderSettings(){
- $('#romaWrap').hidden=L()!=='ja';$('#romaChk').checked=!!S.set.roma;
+ $('#romaWrap').hidden=L()==='es';$('#romaLbl').textContent=L()==='zh'?'Show pinyin under Chinese':'Show romaji under Japanese';$('#romaChk').checked=!!S.set.roma;
  $('#dirSel').value=S.set.dir;$('#newSel').value=String(S.set.newPer);
  $('#dirSel').options[1].textContent=`The ${LNAME[L()]} phrase, recall the English`;
  fillVoices();
@@ -1175,11 +1604,11 @@ function audioInfo(){const el=$('#audioInfo');if(!el)return;const n=window.speec
 function render(){
  document.body.dataset.lang=L();
  document.querySelectorAll('#langSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L()));
- if(S.set.mode==='kana'&&L()!=='ja')S.set.mode='cards';
- document.querySelectorAll('#tabs button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.mode===S.set.mode);if(b.dataset.mode==='kana')b.hidden=L()!=='ja'});
+ if((S.set.mode==='kana'&&L()!=='ja')||(S.set.mode==='tones'&&L()!=='zh'))S.set.mode='cards';
+ document.querySelectorAll('#tabs button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.mode===S.set.mode);if(b.dataset.mode==='kana')b.hidden=L()!=='ja';if(b.dataset.mode==='tones')b.hidden=L()!=='zh'});
  renderChips();
  const m=S.set.mode;
- if(m==='cards')renderCards();else if(m==='listen')renderListen();else if(m==='speak')renderSpeak();else if(m==='kana')renderKana();else renderGrammar();
+ if(m==='cards')renderCards();else if(m==='listen')renderListen();else if(m==='speak')renderSpeak();else if(m==='kana')renderKana();else if(m==='tones')renderTones();else renderGrammar();
  renderStats();
 }
 function setMode(m){
@@ -1189,6 +1618,7 @@ function setMode(m){
  if(m==='listen'&&lc)say(lc.t);
  if(m==='speak'&&sc&&!(S.set.memory))say(sc.t);
  if(m==='kana'&&S.set.kview==='quiz'&&kq&&kq.type==='hear'&&kq.picked<0)say(kq.it.ch);
+ if(m==='tones'&&S.set.tview==='quiz'&&tq&&tq.picked<0)say(tq.ch);
  window.scrollTo(0,0);
 }
 function resetLang(){lc=null;sc=null;lesson=null;dAns={};lt={ok:0,n:0};st={sum:0,n:0};buildQueue()}
@@ -1196,6 +1626,7 @@ function resetLang(){lc=null;sc=null;lesson=null;dAns={};lt={ok:0,n:0};st={sum:0
 // ---------- events ----------
 $('#langSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.lang===L())return;S.set.lang=b.dataset.lang;saveLocal();resetLang();renderSettings();setMode(S.set.mode)});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.mode)});
+$('#chips').addEventListener('toggle',e=>{if(e.target.matches('details.topics')){chipsOpen=e.target.open;const c=e.target.querySelector('.tchg');if(c)c.textContent=chipsOpen?'Done':'Change'}},true);
 $('#chips').addEventListener('click',e=>{
  const b=e.target.closest('.chip');if(!b)return;
  const k=b.dataset.cat,sel=S.set.cats[L()];
@@ -1209,6 +1640,7 @@ stage.addEventListener('click',e=>{
  const a=b.dataset.act,m=S.set.mode;
  const cur=m==='cards'?q[0]:m==='listen'?lc:sc;
  if(a[0]==='k'&&kAct(a,b))return;
+ if(a.startsWith('tn')&&tAct(a,b))return;
  if(a==='play'||a==='slow'){if(cur)say(cur.t,a==='slow');return}
  if(a==='reveal'){revealed=true;render();if(S.set.dir==='en')say(q[0].t);return}
  if(a==='g0'||a==='g1'||a==='g2'){
@@ -1246,7 +1678,7 @@ stage.addEventListener('click',e=>{
  }
 });
 $('#voiceSel').addEventListener('change',e=>{S.set.voice[L()]=e.target.value;saveLocal()});
-$('#testVoice').addEventListener('click',()=>say(L()==='es'?'Hola, ¿cómo está?':'こんにちは、はじめまして'));
+$('#testVoice').addEventListener('click',()=>say({es:'Hola, ¿cómo está?',ja:'こんにちは、はじめまして',zh:'你好，很高兴认识你'}[L()]));
 $('#dirSel').addEventListener('change',e=>{S.set.dir=e.target.value;saveLocal();revealed=false;render()});
 $('#newSel').addEventListener('change',e=>{S.set.newPer=+e.target.value;saveLocal();buildQueue();render()});
 $('#romaChk').addEventListener('change',e=>{S.set.roma=e.target.checked;saveLocal();render()});
