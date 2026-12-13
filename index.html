@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spanish and Japanese flashcards</title>
+<meta name="claude:search" content="A phone-friendly flashcard app for travel Spanish and Japanese, with a Spanish deck for talking with home contractors and vocabulary decks of everyday words and verbs. Flip cards with spaced repetition, listening quizzes where you hear a phrase and pick its meaning, speaking practice that compares what you say with the phrase, and short grammar lessons on verb forms with conjugation tables and drills. Similar to Anki combined with a pocket phrasebook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ee,#17120f);--card:light-dark(#fff,#241c17);--ink:light-dark(#1d1612,#f6eee6);--mute:light-dark(#6d625a,#b8aa9e);--line:light-dark(#e8ddd0,#3a2f27);--band:#b83a14;--acc:#b83a14;--hi:#f2b632;--ok:light-dark(#1d7f46,#4cc27e);--no:light-dark(#b3261e,#ff7b72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-lang=ja]{--bg:light-dark(#f4f3f8,#10121b);--card:light-dark(#fff,#1a1d2b);--line:light-dark(#dcdbe6,#2c3044);--mute:light-dark(#5f6275,#a9acc0);--band:#1f2a5c;--acc:#c8102e;--hi:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,"Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+button,select,input,textarea{font:inherit;color:inherit}
+[lang=ja],.jp{font-family:"Noto Sans JP",Figtree,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-lang="es">
+<style>
+.top{background:var(--band);color:#fff;padding-top:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(28px,7vw,38px);line-height:1.05;margin:0;font-weight:800}
+.seg{display:flex;background:rgba(255,255,255,.16);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;color:#fff;padding:8px 16px;border-radius:999px;min-height:44px;cursor:pointer;font-weight:700}
+.seg button[aria-pressed=true]{background:#fff;color:var(--band)}
+.tabs{display:flex;margin-top:10px}
+.tabs button[hidden]{display:none}
+.tabs button{flex:1;border:0;background:none;color:rgba(255,255,255,.75);padding:12px 0;font-weight:700;border-bottom:4px solid transparent;cursor:pointer;min-height:48px;font-size:15px}
+.tabs button[aria-selected=true]{color:#fff;border-color:var(--hi)}
+</style>
+<header class="top">
+ <div class="wrap">
+  <div class="row">
+   <h1>Phrase cards</h1>
+   <div class="seg" id="langSeg" role="group" aria-label="Language"><button data-lang="es" aria-pressed="true">Español</button><button data-lang="ja" lang="ja" aria-pressed="false">日本語</button></div>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist"><button data-mode="cards" role="tab" aria-selected="true">Cards</button><button data-mode="listen" role="tab">Listen</button><button data-mode="speak" role="tab">Speak</button><button data-mode="kana" role="tab" hidden>Kana</button><button data-mode="grammar" role="tab">Grammar</button></nav>
+ </div>
+</header>
+<style>
+.chips[hidden]{display:none}
+.chips{display:grid;gap:6px;padding:12px 0 4px}
+.cgrp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cgl{font-size:12px;font-weight:700;color:var(--mute);width:58px;flex:none}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;min-height:40px;font-weight:600;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px;min-height:min(34vh,320px);display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 34px -22px rgba(0,0,0,.45);margin-top:8px}
+.cat{font-size:13px;color:var(--mute);font-weight:700}
+.prompt{font-size:clamp(22px,5.6vw,28px);line-height:1.25;font-weight:600}
+.target{font-size:clamp(28px,7.4vw,40px);line-height:1.2;font-weight:800;color:var(--acc)}
+.kana{font-size:19px}
+.roma{color:var(--mute);font-size:16px}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--hi);padding-left:10px}
+.grow{flex:1}
+.hr{border-top:1px dashed var(--line)}
+.audio{display:flex;gap:8px;flex-wrap:wrap}
+.center{justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;text-align:center}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn svg,.mini svg{width:20px;height:20px;flex:none}
+.wide{width:100%;margin-top:14px}
+.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.grades small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.grades .btn{flex-direction:column;gap:0}
+.glink{align-self:flex-start;border:0;background:none;color:var(--acc);font-weight:700;padding:8px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.opts{display:grid;gap:10px}
+.opt{justify-content:flex-start;text-align:left;font-weight:600}
+.opt:disabled{cursor:default;opacity:1}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{background:var(--no);border-color:var(--no);color:#fff}
+.big{width:104px;height:104px;border-radius:50%;background:var(--acc);color:#fff;border:0;cursor:pointer;display:grid;place-items:center}
+.big svg{width:44px;height:44px}
+textarea{width:100%;font-size:18px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);resize:vertical}
+.lbl{font-size:14px;color:var(--mute)}
+.tog{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);min-height:44px}
+.tog input{width:20px;height:20px}
+.meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--acc)}
+.verdict{font-weight:800;font-size:18px}
+.words{font-size:20px;line-height:1.6}
+.w-ok{color:var(--ok);font-weight:700}.w-no{color:var(--no);text-decoration:underline wavy;text-underline-offset:4px}
+.stats{color:var(--mute);font-size:14px;text-align:center;margin:14px 0}
+.lessons{display:grid;gap:10px;margin-top:14px}
+.lesson{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;min-height:64px}
+.lesson b{display:block;font-size:17px}
+.lesson span span{display:block;color:var(--mute);font-size:14px}
+.lt{flex:1}
+.lb{flex:none;font-size:13px;font-weight:800;background:var(--ok);color:#fff;border-radius:999px;padding:4px 10px}
+.lessonv h2{font-size:clamp(24px,6vw,30px);line-height:1.1;margin:0}
+.lessonv h3{margin:10px 0 0;font-size:18px}
+.lessonv p{margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute)}
+td:first-child{color:var(--mute)}
+.exs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.exs li{display:flex;gap:10px;align-items:flex-start}
+.mini{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;cursor:pointer;color:var(--acc)}
+.ext{font-weight:700;font-size:18px}
+.exe{color:var(--mute);font-size:14px}
+.dq{display:grid;gap:8px}
+.dq p{font-weight:600}
+.dopts{display:flex;flex-wrap:wrap;gap:8px}
+.back{border:0;background:none;color:var(--acc);font-weight:700;min-height:44px;cursor:pointer;padding:12px 0 0}
+details.settings{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 16px;margin:10px 0 40px}
+details.settings summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.set{display:grid;gap:14px;padding:4px 0 16px}
+.set label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.set select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
+.sync{font-size:13px;color:var(--mute)}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;z-index:9}
+.dlg[hidden]{display:none}
+.dlg>div{background:var(--card);border-radius:18px;padding:20px;max-width:380px;display:grid;gap:14px}
+.sample{font-size:12px;color:var(--mute);text-align:center;margin:0 0 6px}
+</style>
+<style>
+.ktop{display:grid;gap:8px;margin:14px 0 4px}
+.kset{margin:4px 0}
+.kh{margin:16px 0 8px;font-size:15px;color:var(--mute)}
+.kgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.kgrid.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kc{display:grid;place-items:center;padding:6px 2px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;min-height:62px}
+.kg{font-size:26px;line-height:1.15}
+.kr{font-size:12px;color:var(--mute)}
+.kc.lv1{background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+.kc.lv2{background:color-mix(in srgb,var(--acc) 30%,var(--card))}
+.kc.lv3{background:var(--acc);border-color:var(--acc);color:#fff}.kc.lv3 .kr{color:rgba(255,255,255,.85)}
+.kc.sel{outline:3px solid var(--hi);outline-offset:1px}
+.kdet{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;background:var(--card)}
+.kdet>div:last-child{display:grid;gap:6px;justify-items:start}
+.kbig{font-size:88px;line-height:1;font-weight:700;text-align:center;color:var(--acc);flex:none;min-width:100px}
+.kbig.sm{font-size:56px;min-width:72px}
+.kword{font-size:clamp(34px,9vw,48px);font-weight:700;color:var(--acc);line-height:1.2}
+.opts.k2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kopt{font-size:32px;justify-content:center}
+.kro{font-size:20px;justify-content:center}
+#kwin{width:100%;font-size:18px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);min-height:48px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line);vertical-align:-2px;margin-right:4px}
+</style>
+<main class="wrap">
+ <div class="chips" id="chips"></div>
+ <section id="stage" aria-live="polite"></section>
+ <p class="stats" id="stats"></p>
+ <details class="settings">
+  <summary>Settings</summary>
+  <div class="set">
+   <label>Voice <select id="voiceSel"></select></label>
+   <p class="sync" id="audioInfo"></p>
+   <button class="btn" id="testVoice" type="button">Test voice</button>
+   <p class="sync">No sound at all? Turn off Silent mode with the switch or Action button on your iPhone and turn the volume up; phone voices stay quiet in Silent mode.</p>
+   <label>Cards show first <select id="dirSel"><option value="en">English, recall the phrase</option><option value="tl">The phrase, recall the English</option></select></label>
+   <label>New cards per session <select id="newSel"><option>5</option><option selected>10</option><option>20</option><option>30</option></select></label>
+   <label class="tog" id="romaWrap"><input type="checkbox" id="romaChk" checked> Show romaji under Japanese</label>
+   <p class="sync" id="sync">Progress is saved in this browser on this device.</p>
+   <button class="btn" id="resetBtn" type="button">Reset progress for this language</button>
+  </div>
+ </details>
+</main>
+<div class="dlg" id="dlg" hidden><div role="dialog" aria-modal="true" aria-labelledby="dlgT"><b id="dlgT">Reset progress?</b><p id="dlgP" style="margin:0"></p><div class="audio"><button class="btn" id="dlgNo">Cancel</button><button class="btn pri" id="dlgYes">Reset</button></div></div></div>
+
+<script>
+{
+const CATS={basics:'Basics',go:'Directions',hotel:'Hotel',food:'Food',shop:'Shopping',help:'Emergencies',time:'Numbers',work:'Contractors',wcore:'Everyday words',wverb:'Verbs',wdesc:'Describing words',whouse:'House words',wmenu:'Menu words',wingr:'Ingredients and cooking words'};
+
+// Spanish: [category, English, Spanish, note, grammar lesson id]
+const ES=[
+['basics','Hello','Hola'],
+['basics','Good morning','Buenos días'],
+['basics','Good afternoon','Buenas tardes','Used from noon until dark.'],
+['basics','Good evening / Good night','Buenas noches'],
+['basics','Please','Por favor'],
+['basics','Thank you very much','Muchas gracias'],
+['basics','You are welcome','De nada'],
+['basics','Excuse me (to get attention)','Disculpe','commands'],
+['basics','Sorry','Perdón'],
+['basics','No, thank you','No, gracias'],
+['basics','I do not understand','No entiendo','','present'],
+['basics','Can you speak more slowly, please?','¿Puede hablar más despacio, por favor?','','infinitive'],
+['basics','Can you repeat that, please?','¿Puede repetirlo, por favor?','','infinitive'],
+['basics','Do you speak English?','¿Habla inglés?','','present'],
+['basics','I speak a little Spanish','Hablo un poco de español','','present'],
+['basics','How do you say this in Spanish?','¿Cómo se dice esto en español?'],
+['basics','Nice to meet you','Mucho gusto'],
+['basics','I am from Houston','Soy de Houston','','ser-estar'],
+['basics','See you later','Hasta luego'],
+['go','Where is the bathroom?','¿Dónde está el baño?','','ser-estar'],
+['go','Where is the subway station?','¿Dónde está la estación del metro?','','ser-estar'],
+['go','How do I get to the museum?','¿Cómo llego al museo?','al = a + el'],
+['go','Is it far?','¿Está lejos?','','ser-estar'],
+['go','Turn left','Gire a la izquierda','','commands'],
+['go','Turn right','Gire a la derecha','','commands'],
+['go','Go straight ahead','Siga derecho','','commands'],
+['go','To this address, please','A esta dirección, por favor','Show the driver the address on your phone.'],
+['go','How much is it to the airport?','¿Cuánto cuesta ir al aeropuerto?'],
+['go','Two tickets, please','Dos boletos, por favor','Spain: billetes.'],
+['go','What time does the bus leave?','¿A qué hora sale el autobús?','','present'],
+['go','Where do I get off?','¿Dónde me bajo?'],
+['go','I am lost','Estoy perdido','A woman says: estoy perdida.','ser-estar'],
+['go','Can you show me on the map?','¿Me lo puede mostrar en el mapa?','','infinitive'],
+['hotel','I have a reservation','Tengo una reservación','Spain: una reserva.','present'],
+['hotel','What time is checkout?','¿A qué hora es la salida?','','ser-estar'],
+['hotel','Is breakfast included?','¿El desayuno está incluido?','','ser-estar'],
+['hotel','What is the wifi password?','¿Cuál es la contraseña del wifi?','','ser-estar'],
+['hotel','The air conditioning does not work','El aire acondicionado no funciona','','present'],
+['hotel','Could you give me another towel?','¿Me puede dar otra toalla?','','infinitive'],
+['hotel','Can I leave my luggage here?','¿Puedo dejar mi equipaje aquí?','','infinitive'],
+['food','A table for two, please','Una mesa para dos, por favor'],
+['food','The menu, please','El menú, por favor','Spain: la carta.'],
+['food','What do you recommend?','¿Qué me recomienda?','','present'],
+['food','I would like the chicken','Quisiera el pollo','Quisiera is the polite form of quiero.','infinitive'],
+['food','Water without ice, please','Agua sin hielo, por favor'],
+['food','Not spicy, please','Sin picante, por favor'],
+['food','I am allergic to shellfish','Soy alérgico a los mariscos','A woman says: alérgica.','ser-estar'],
+['food','For here or to go? (staff asks)','¿Para aquí o para llevar?'],
+['food','Anything else? (staff asks)','¿Algo más?'],
+['food','The check, please','La cuenta, por favor'],
+['food','Can I pay by card?','¿Puedo pagar con tarjeta?','','infinitive'],
+['food','It was delicious','Estuvo delicioso','','past'],
+['shop','How much does it cost?','¿Cuánto cuesta?'],
+['shop','It is too expensive','Es demasiado caro','','ser-estar'],
+['shop','I am just looking','Solo estoy mirando'],
+['shop','Do you have a smaller size?','¿Tiene una talla más pequeña?','','present'],
+['shop','I will take it','Me lo llevo'],
+['shop','Cash or card? (staff asks)','¿Efectivo o tarjeta?'],
+['shop','Where is there an ATM?','¿Dónde hay un cajero automático?'],
+['shop','Could you give me a receipt?','¿Me da un recibo?'],
+['help','Help!','¡Ayuda!'],
+['help','Call the police','Llame a la policía','','commands'],
+['help','Call an ambulance','Llame a una ambulancia','','commands'],
+['help','I need a doctor','Necesito un médico','','infinitive'],
+['help','Where is the nearest pharmacy?','¿Dónde está la farmacia más cercana?','','ser-estar'],
+['help','It hurts here','Me duele aquí','','gustar'],
+['help','I lost my passport','Perdí mi pasaporte','','past'],
+['help','They stole my wallet','Me robaron la cartera','','past'],
+['time','What time is it?','¿Qué hora es?','','ser-estar'],
+['time','At what time?','¿A qué hora?'],
+['time','Today, tomorrow, yesterday','Hoy, mañana, ayer'],
+['time','In the morning','Por la mañana'],
+['time','One, two, three','Uno, dos, tres'],
+['time','Ten, twenty, fifty, one hundred','Diez, veinte, cincuenta, cien'],
+['time','On Monday','El lunes'],
+['work','When can you start?','¿Cuándo puede empezar?','','infinitive'],
+['work','How long will the job take?','¿Cuánto tiempo va a tardar el trabajo?','','future'],
+['work','How much will it cost in total?','¿Cuánto va a costar en total?','','future'],
+['work','Does the price include materials?','¿El precio incluye los materiales?','','present'],
+['work','Can you give me a written estimate?','¿Me puede dar un presupuesto por escrito?','','infinitive'],
+['work','Do you have insurance?','¿Tiene seguro?','','present'],
+['work','What time will you arrive tomorrow?','¿A qué hora va a llegar mañana?','','future'],
+['work','Please call me before you come','Por favor, llámeme antes de venir','','commands'],
+['work','Do you work on Saturdays?','¿Trabaja los sábados?','','present'],
+['work','Can you fix this?','¿Puede arreglar esto?','','infinitive'],
+['work','There is a water leak','Hay una fuga de agua'],
+['work','The roof leaks','Hay una gotera en el techo'],
+['work','The kitchen sink is clogged','El fregadero está tapado','Mexico also: la tarja.','ser-estar'],
+['work','The water heater is broken','El calentador de agua está descompuesto','','ser-estar'],
+['work','The air conditioning is not cooling','El aire acondicionado no enfría','','present'],
+['work','Paint this wall white','Pinte esta pared de blanco','','commands'],
+['work','Please be careful with the floor','Por favor, tenga cuidado con el piso','','commands'],
+['work','Please do not park in the driveway','Por favor, no se estacione en la entrada','','commands'],
+['work','Please clean up when you finish','Por favor, limpie cuando termine','','commands'],
+['work','I want it like this','Lo quiero así','','infinitive'],
+['work','Can you show me?','¿Me puede enseñar?','','infinitive'],
+['work','Is it finished?','¿Ya está terminado?','','ser-estar'],
+['work','Half now, half when you finish','La mitad ahora, la mitad cuando termine'],
+['work','I will pay you when the job is finished','Le pago cuando termine el trabajo','','present'],
+['work','Do you need anything?','¿Necesita algo?','','infinitive'],
+['work','That is fine','Está bien','','ser-estar'],
+['wcore','water','el agua','Feminine, but takes el because it starts with a stressed a.'],
+['wcore','food','la comida'],
+['wcore','bathroom','el baño'],
+['wcore','room (hotel)','la habitación','Mexico also: el cuarto.'],
+['wcore','street','la calle'],
+['wcore','money','el dinero'],
+['wcore','ticket','el boleto','Spain: el billete.'],
+['wcore','store','la tienda'],
+['wcore','market','el mercado'],
+['wcore','beach','la playa'],
+['wcore','airport','el aeropuerto'],
+['wcore','car','el carro','Spain: el coche.'],
+['wcore','key','la llave'],
+['wcore','day, week, month','el día, la semana, el mes'],
+['wcore','morning, afternoon, night','la mañana, la tarde, la noche'],
+['wcore','breakfast, lunch, dinner','el desayuno, la comida, la cena','Spain: el almuerzo for lunch.'],
+['wverb','to be (what something is)','ser','soy, es, son. Irregular.','ser-estar'],
+['wverb','to be (where, how right now)','estar','estoy, está, están. Irregular.','ser-estar'],
+['wverb','to have','tener','tengo, tiene, tienen. Irregular.','present'],
+['wverb','to go','ir','voy, va, van. Irregular.','future'],
+['wverb','to do, to make','hacer','hago, hace, hacen. Irregular yo form.','present'],
+['wverb','to be able to, can','poder','puedo, puede, pueden. Stem changes o to ue.','infinitive'],
+['wverb','to want','querer','quiero, quiere, quieren. Stem changes e to ie.','infinitive'],
+['wverb','to need','necesitar','necesito, necesita. Regular.','infinitive'],
+['wverb','to speak','hablar','hablo, habla. Regular -ar.','present'],
+['wverb','to eat','comer','como, come. Regular -er.','present'],
+['wverb','to live','vivir','vivo, vive. Regular -ir.','present'],
+['wverb','to pay','pagar','pago, paga. Past: pagué.','present'],
+['wverb','to arrive','llegar','llego, llega. Past: llegué.','present'],
+['wverb','to leave, to go out','salir','salgo, sale. Irregular yo form.','present'],
+['wverb','to look for','buscar','busco, busca. Regular.','present'],
+['wverb','to understand','entender','entiendo, entiende. Stem changes e to ie.','present'],
+['wverb','to start','empezar','empiezo, empieza. Stem changes e to ie.','present'],
+['wverb','to finish','terminar','termino, termina. Regular.','past'],
+['wverb','to fix','arreglar','arreglo, arregla. Regular.','present'],
+['wverb','to clean','limpiar','limpio, limpia. Regular.','commands'],
+['wverb','to lose','perder','pierdo, pierde. Stem changes e to ie.','past'],
+['wverb','to hurt','doler','me duele, me duelen.','gustar'],
+['wdesc','big, small','grande, pequeño','Mexico often: chico for small.'],
+['wdesc','expensive, cheap','caro, barato'],
+['wdesc','good, bad','bueno, malo'],
+['wdesc','hot, cold','caliente, frío','For weather: hace calor, hace frío.'],
+['wdesc','near, far','cerca, lejos'],
+['wdesc','open, closed','abierto, cerrado'],
+['wdesc','clean, dirty','limpio, sucio'],
+['wdesc','new, old','nuevo, viejo'],
+['wdesc','fast, slowly','rápido, despacio'],
+['wdesc','more, less','más, menos'],
+['whouse','roof','el techo'],
+['whouse','wall','la pared'],
+['whouse','floor','el piso'],
+['whouse','door, window','la puerta, la ventana'],
+['whouse','pipe','la tubería'],
+['whouse','leak','la fuga'],
+['whouse','fence','la cerca'],
+['whouse','paint','la pintura'],
+['whouse','outlet, light switch','el enchufe, el apagador','Spain: el interruptor.'],
+['whouse','cabinet','el gabinete'],
+['whouse','tile','el azulejo'],
+['whouse','wood','la madera'],
+['whouse','tool','la herramienta'],
+['whouse','estimate, invoice','el presupuesto, la factura'],
+['whouse','yard, lawn','el jardín, el pasto'],
+['food','Do you have a table for four?','¿Tiene mesa para cuatro?','','present'],
+['food','We have a reservation for eight o\'clock','Tenemos una reservación para las ocho','Spain: una reserva.','present'],
+['food','Can we sit outside?','¿Podemos sentarnos afuera?','Spain: fuera.','infinitive'],
+['food','What is the dish of the day?','¿Cuál es el plato del día?','','ser-estar'],
+['food','What is in this dish?','¿Qué lleva este plato?','Literally: what does this dish carry?'],
+['food','Is it very spicy?','¿Pica mucho?','In Mexico, "un poco" spicy can still be quite hot.'],
+['food','Without onion, please','Sin cebolla, por favor'],
+['food','Does it have nuts?','¿Tiene nueces?','','present'],
+['food','I am vegetarian','Soy vegetariano','A woman says: vegetariana.','ser-estar'],
+['food','The same for me','Lo mismo para mí'],
+['food','Another beer, please','Otra cerveza, por favor'],
+['food','Could you bring us more bread?','¿Nos puede traer más pan?','','infinitive'],
+['food','Medium, please (meat)','Término medio, por favor','Spain: al punto. Well done: bien cocido.'],
+['food','This is not what I ordered','Esto no es lo que pedí','','past'],
+['food','Is the tip included?','¿La propina está incluida?','In Mexico 10 to 15 percent is normal; in Spain tipping is small or optional.','ser-estar'],
+['food','Can we pay separately?','¿Podemos pagar por separado?','','infinitive'],
+['food','Could you pack this to go?','¿Me lo puede poner para llevar?','','infinitive'],
+['food','Everything was very good','Todo estuvo muy rico','','past'],
+['food','Are you ready to order? (staff asks)','¿Ya están listos para ordenar?','Spain: ¿Qué van a pedir?','ser-estar'],
+['food','What will you have to drink? (staff asks)','¿Qué van a tomar?','','future'],
+['food','How would you like the meat? (staff asks)','¿Cómo quiere la carne?','','infinitive'],
+['wmenu','starter','la entrada','Spain: el entrante.'],
+['wmenu','main course','el plato fuerte','Spain: el plato principal.'],
+['wmenu','dessert','el postre'],
+['wmenu','soup','la sopa'],
+['wmenu','salad','la ensalada'],
+['wmenu','set lunch menu','el menú del día','Several courses at a fixed price. Mexico also: la comida corrida.'],
+['wmenu','house specialty','la especialidad de la casa'],
+['wmenu','spit-roasted pork tacos','los tacos al pastor','Marinated pork, often with pineapple.'],
+['wmenu','enchiladas','las enchiladas','Rolled tortillas covered in chili sauce.'],
+['wmenu','quesadilla','la quesadilla','Tortilla with melted cheese. In Mexico City it may come without cheese unless you ask.'],
+['wmenu','guacamole','el guacamole'],
+['wmenu','pozole','el pozole','Hominy stew with pork or chicken.'],
+['wmenu','mole','el mole','Rich sauce of chilies, spices and often chocolate.'],
+['wmenu','chilaquiles','los chilaquiles','Tortilla chips simmered in salsa, a breakfast dish.'],
+['wmenu','ceviche','el ceviche','Raw fish cured in lime juice.'],
+['wmenu','green salsa, red salsa','la salsa verde, la salsa roja','Ask which is hotter: ¿Cuál pica más?'],
+['wmenu','paella','la paella','Saffron rice with seafood, chicken or both (Spain).'],
+['wmenu','Spanish potato omelet','la tortilla española','In Spain, just "tortilla".'],
+['wmenu','small plates','las tapas','Spain. A larger portion is una ración.'],
+['wmenu','cold tomato soup','el gazpacho'],
+['wmenu','croquettes','las croquetas'],
+['wmenu','caramel custard','el flan'],
+['wmenu','churros','los churros','Often with hot chocolate.'],
+['wmenu','ice cream','el helado'],
+['wmenu','cake','el pastel','Spain: la tarta.'],
+['wmenu','sparkling water, still water','agua mineral con gas, sin gas'],
+['wmenu','soft drink','el refresco'],
+['wmenu','juice','el jugo','Spain: el zumo.'],
+['wmenu','beer','la cerveza','Draft beer in Spain: una caña.'],
+['wmenu','red wine, white wine','el vino tinto, el vino blanco'],
+['wmenu','coffee with milk','el café con leche'],
+['wmenu','tea','el té'],
+['wmenu','fruit water','el agua fresca','Mexico: water blended with fruit, e.g. de jamaica (hibiscus), de horchata (rice and cinnamon).'],
+['wmenu','ice','el hielo'],
+['wmenu','tip','la propina'],
+['wmenu','waiter, waitress','el mesero, la mesera','Spain: el camarero, la camarera.'],
+['wmenu','napkin','la servilleta'],
+['wmenu','fork, knife, spoon','el tenedor, el cuchillo, la cuchara'],
+['wmenu','glass, wine glass','el vaso, la copa'],
+['wmenu','plate, dish','el plato'],
+['wmenu','to go, takeout','para llevar'],
+['wingr','beef','la carne de res','Spain: la ternera.'],
+['wingr','pork','el cerdo','Mexico also: el puerco.'],
+['wingr','chicken','el pollo'],
+['wingr','lamb','el cordero'],
+['wingr','fish (as food)','el pescado','A live fish is el pez.'],
+['wingr','shrimp','los camarones','Spain: las gambas.'],
+['wingr','octopus, squid','el pulpo, el calamar'],
+['wingr','seafood, shellfish','los mariscos'],
+['wingr','ham','el jamón','Spain: jamón serrano or ibérico, cured.'],
+['wingr','spicy sausage','el chorizo'],
+['wingr','egg','el huevo'],
+['wingr','cheese','el queso'],
+['wingr','milk','la leche'],
+['wingr','rice','el arroz'],
+['wingr','beans','los frijoles','Spain: las alubias or las judías.'],
+['wingr','potato','la papa','Spain: la patata.'],
+['wingr','onion, garlic','la cebolla, el ajo'],
+['wingr','tomato','el tomate','Mexico also: el jitomate.'],
+['wingr','lettuce','la lechuga'],
+['wingr','avocado','el aguacate'],
+['wingr','chili pepper','el chile','Spain: la guindilla.'],
+['wingr','lime, lemon','el limón','In Mexico limón usually means lime.'],
+['wingr','corn, corn tortilla','el maíz, la tortilla de maíz'],
+['wingr','bread, butter','el pan, la mantequilla'],
+['wingr','olive oil','el aceite de oliva'],
+['wingr','salt, pepper','la sal, la pimienta'],
+['wingr','sugar','el azúcar'],
+['wingr','vegetables, fruit','las verduras, la fruta'],
+['wingr','nuts','las nueces','Spain: los frutos secos.'],
+['wingr','dairy, gluten','los lácteos, el gluten','Gluten-free: sin gluten.'],
+['wingr','grilled on a griddle','a la plancha'],
+['wingr','roasted, grilled','asado'],
+['wingr','fried','frito'],
+['wingr','baked','al horno'],
+['wingr','boiled, steamed','hervido, al vapor'],
+['wingr','breaded','empanizado','Spain: empanado or rebozado.'],
+['wingr','raw','crudo'],
+['wingr','spicy, sweet, salty','picante, dulce, salado'],
+['wingr','well done, medium, rare','bien cocido, término medio, término rojo','Spain: muy hecho, al punto, poco hecho.'],
+['wingr','vegetarian','vegetariano']
+];
+
+// Japanese: [category, English, written, kana reading, romaji, note, grammar lesson id]
+const JA=[
+['basics','Hello','こんにちは','こんにちは','konnichiwa'],
+['basics','Good morning','おはようございます','おはようございます','ohayou gozaimasu'],
+['basics','Good evening','こんばんは','こんばんは','konbanwa'],
+['basics','Thank you very much','ありがとうございます','ありがとうございます','arigatou gozaimasu'],
+['basics','Excuse me / Sorry to bother you','すみません','すみません','sumimasen','The all-purpose word: to get attention, to apologize lightly, even to thank.'],
+['basics','I am sorry','ごめんなさい','ごめんなさい','gomen nasai'],
+['basics','Yes','はい','はい','hai'],
+['basics','No','いいえ','いいえ','iie','A softer no is ちょっと... (chotto, a little...).'],
+['basics','Please (when asking for something)','お願いします','おねがいします','onegai shimasu'],
+['basics','I do not understand','わかりません','わかりません','wakarimasen','','masu'],
+['basics','Do you speak English?','英語を話せますか','えいごをはなせますか','eigo o hanasemasu ka','','can'],
+['basics','Please speak slowly','ゆっくり話してください','ゆっくりはなしてください','yukkuri hanashite kudasai','','te'],
+['basics','One more time, please','もう一度お願いします','もういちどおねがいします','mou ichido onegai shimasu'],
+['basics','Nice to meet you','はじめまして','はじめまして','hajimemashite'],
+['basics','I came from America','アメリカから来ました','アメリカからきました','amerika kara kimashita','','masu'],
+['basics','It is OK / No thanks','大丈夫です','だいじょうぶです','daijoubu desu','Also a polite way to decline an offer.','desu'],
+['basics','Goodbye','さようなら','さようなら','sayounara'],
+['go','Where is the restroom?','トイレはどこですか','トイレはどこですか','toire wa doko desu ka','','desu'],
+['go','Where is the station?','駅はどこですか','えきはどこですか','eki wa doko desu ka','','desu'],
+['go','I want to go to Tokyo Station','東京駅に行きたいです','とうきょうえきにいきたいです','toukyou eki ni ikitai desu','Swap in any place before に行きたいです.','tai'],
+['go','Does this train go to Kyoto?','この電車は京都に行きますか','このでんしゃはきょうとにいきますか','kono densha wa kyouto ni ikimasu ka','','particles'],
+['go','Where can I buy a ticket?','切符はどこで買えますか','きっぷはどこでかえますか','kippu wa doko de kaemasu ka','','can'],
+['go','Which exit number?','何番出口ですか','なんばんでぐちですか','nanban deguchi desu ka','','desu'],
+['go','How much is it to the airport?','空港までいくらですか','くうこうまでいくらですか','kuukou made ikura desu ka','','particles'],
+['go','To here, please (showing a taxi driver the address)','ここまでお願いします','ここまでおねがいします','koko made onegai shimasu','','particles'],
+['go','Is it far?','遠いですか','とおいですか','tooi desu ka','','adj'],
+['go','Right, left','右、左','みぎ、ひだり','migi, hidari'],
+['go','Straight ahead','まっすぐ','まっすぐ','massugu'],
+['go','I am lost','道に迷いました','みちにまよいました','michi ni mayoimashita','','masu'],
+['hotel','I have a reservation','予約しています','よやくしています','yoyaku shite imasu'],
+['hotel','Check-in, please','チェックインお願いします','チェックインおねがいします','chekkuin onegai shimasu'],
+['hotel','What time is checkout?','チェックアウトは何時ですか','チェックアウトはなんじですか','chekkuauto wa nanji desu ka','','desu'],
+['hotel','Could you keep my luggage?','荷物を預かってもらえますか','にもつをあずかってもらえますか','nimotsu o azukatte moraemasu ka','','can'],
+['hotel','What is the wifi password?','ワイファイのパスワードは何ですか','ワイファイのパスワードはなんですか','waifai no pasuwaado wa nan desu ka','','desu'],
+['hotel','Is breakfast included?','朝食は付いていますか','ちょうしょくはついていますか','choushoku wa tsuite imasu ka'],
+['food','Welcome! (shop staff greeting)','いらっしゃいませ','いらっしゃいませ','irasshaimase','No answer needed; a nod is fine.'],
+['food','How many people? (staff asks)','何名様ですか','なんめいさまですか','nanmei-sama desu ka','','desu'],
+['food','Two people','二人です','ふたりです','futari desu','One person: 一人です (hitori desu).','desu'],
+['food','Do you have an English menu?','英語のメニューはありますか','えいごのメニューはありますか','eigo no menyuu wa arimasu ka','','masu'],
+['food','What do you recommend?','おすすめは何ですか','おすすめはなんですか','osusume wa nan desu ka','','desu'],
+['food','This one, please','これをください','これをください','kore o kudasai','','particles'],
+['food','Water, please','お水をください','おみずをください','omizu o kudasai','','particles'],
+['food','I cannot eat pork','豚肉が食べられません','ぶたにくがたべられません','butaniku ga taberaremasen','Swap the food: えび (ebi, shrimp), 牛乳 (gyuunyuu, milk).','can'],
+['food','Eating here? (staff asks at a counter)','店内でお召し上がりですか','てんないでおめしあがりですか','tennai de omeshiagari desu ka','To go: 持ち帰りで (mochikaeri de).'],
+['food','Said before eating','いただきます','いただきます','itadakimasu'],
+['food','Thank you for the meal (after eating)','ごちそうさまでした','ごちそうさまでした','gochisousama deshita'],
+['food','It was delicious','おいしかったです','おいしかったです','oishikatta desu','','adj'],
+['food','The check, please','お会計お願いします','おかいけいおねがいします','okaikei onegai shimasu'],
+['shop','How much is this?','これはいくらですか','これはいくらですか','kore wa ikura desu ka','','desu'],
+['shop','I am just looking','見ているだけです','みているだけです','mite iru dake desu'],
+['shop','I will take this','これにします','これにします','kore ni shimasu','','masu'],
+['shop','Do you have a bigger size?','もっと大きいサイズはありますか','もっとおおきいサイズはありますか','motto ookii saizu wa arimasu ka','','adj'],
+['shop','Can I pay by card?','カードで払えますか','カードではらえますか','kaado de haraemasu ka','','can'],
+['shop','Can I shop tax-free?','免税できますか','めんぜいできますか','menzei dekimasu ka','Bring your passport.','can'],
+['shop','Do you need a bag? (staff asks)','袋はいりますか','ふくろはいりますか','fukuro wa irimasu ka','','masu'],
+['shop','I do not need a bag','袋はいりません','ふくろはいりません','fukuro wa irimasen','','masu'],
+['shop','Do you have a point card? (staff asks)','ポイントカードはお持ちですか','ポイントカードはおもちですか','pointo kaado wa omochi desu ka','Answer: いいえ、大丈夫です.'],
+['shop','Please wait a moment (staff)','少々お待ちください','しょうしょうおまちください','shoushou omachi kudasai'],
+['shop','Where is an ATM?','ATMはどこですか','エーティーエムはどこですか','eetiiemu wa doko desu ka','Convenience store ATMs usually take foreign cards.','desu'],
+['help','Help!','助けて','たすけて','tasukete','','te'],
+['help','Please call the police','警察を呼んでください','けいさつをよんでください','keisatsu o yonde kudasai','Police 110. Ambulance and fire 119.','te'],
+['help','Please call an ambulance','救急車を呼んでください','きゅうきゅうしゃをよんでください','kyuukyuusha o yonde kudasai','','te'],
+['help','I feel sick','気分が悪いです','きぶんがわるいです','kibun ga warui desu','','adj'],
+['help','It hurts here','ここが痛いです','ここがいたいです','koko ga itai desu','','adj'],
+['help','Where is the hospital?','病院はどこですか','びょういんはどこですか','byouin wa doko desu ka','','desu'],
+['help','Where is a pharmacy?','薬局はどこですか','やっきょくはどこですか','yakkyoku wa doko desu ka','','desu'],
+['help','I lost my passport','パスポートをなくしました','パスポートをなくしました','pasupooto o nakushimashita','','masu'],
+['time','What time is it now?','今何時ですか','いまなんじですか','ima nanji desu ka','','desu'],
+['time','What time does it open?','何時に開きますか','なんじにあきますか','nanji ni akimasu ka','','particles'],
+['time','One, two, three','一、二、三','いち、に、さん','ichi, ni, san'],
+['time','Ten, one hundred, one thousand','十、百、千','じゅう、ひゃく、せん','juu, hyaku, sen'],
+['time','1,000 yen','千円','せんえん','sen en'],
+['time','Today, tomorrow, yesterday','今日、明日、昨日','きょう、あした、きのう','kyou, ashita, kinou'],
+['time','When?','いつですか','いつですか','itsu desu ka','','desu'],
+['wcore','water','水','みず','mizu','Politely: お水 (omizu).'],
+['wcore','meal, cooked rice','ご飯','ごはん','gohan'],
+['wcore','station','駅','えき','eki'],
+['wcore','train','電車','でんしゃ','densha'],
+['wcore','ticket','切符','きっぷ','kippu'],
+['wcore','room','部屋','へや','heya'],
+['wcore','money','お金','おかね','okane'],
+['wcore','shop, store','店','みせ','mise'],
+['wcore','road, way','道','みち','michi'],
+['wcore','airport','空港','くうこう','kuukou'],
+['wcore','person','人','ひと','hito'],
+['wcore','English (language)','英語','えいご','eigo'],
+['wcore','Japanese (language)','日本語','にほんご','nihongo'],
+['wcore','this, that, that over there','これ、それ、あれ','これ、それ、あれ','kore, sore, are'],
+['wcore','here, there, over there','ここ、そこ、あそこ','ここ、そこ、あそこ','koko, soko, asoko'],
+['wverb','to go','行く','いく','iku','Polite: 行きます. Te-form: 行って.','masu'],
+['wverb','to come','来る','くる','kuru','Polite: 来ます (kimasu). Te-form: 来て (kite). Irregular.','masu'],
+['wverb','to eat','食べる','たべる','taberu','Polite: 食べます. Te-form: 食べて.','masu'],
+['wverb','to drink','飲む','のむ','nomu','Polite: 飲みます. Te-form: 飲んで.','te'],
+['wverb','to buy','買う','かう','kau','Polite: 買います. Te-form: 買って.','te'],
+['wverb','to pay','払う','はらう','harau','Polite: 払います. Can: 払えます.','can'],
+['wverb','to see, to look','見る','みる','miru','Polite: 見ます. Te-form: 見て.','masu'],
+['wverb','to speak','話す','はなす','hanasu','Polite: 話します. Te-form: 話して.','te'],
+['wverb','to understand','わかる','わかる','wakaru','Polite: わかります.','masu'],
+['wverb','to wait','待つ','まつ','matsu','Polite: 待ちます. Te-form: 待って.','te'],
+['wverb','to call (someone)','呼ぶ','よぶ','yobu','Polite: 呼びます. Te-form: 呼んで.','te'],
+['wverb','to return home','帰る','かえる','kaeru','Polite: 帰ります. Looks like group 2 but is group 1.','masu'],
+['wverb','to do','する','する','suru','Polite: します. Can: できます. Irregular.','can'],
+['wverb','to exist (things)','ある','ある','aru','Polite: あります. For objects: メニューはありますか.','masu'],
+['wverb','to need','いる','いる','iru','Polite: いります. 袋はいりません = no bag needed.','masu'],
+['wverb','to use','使う','つかう','tsukau','Polite: 使います. Can: 使えます.','can'],
+['wdesc','big, small','大きい、小さい','おおきい、ちいさい','ookii, chiisai','','adj'],
+['wdesc','expensive, cheap','高い、安い','たかい、やすい','takai, yasui','高い also means tall.','adj'],
+['wdesc','delicious','おいしい','おいしい','oishii','','adj'],
+['wdesc','hot (weather), cold (weather)','暑い、寒い','あつい、さむい','atsui, samui','','adj'],
+['wdesc','near, far','近い、遠い','ちかい、とおい','chikai, tooi','','adj'],
+['wdesc','good, bad','いい、悪い','いい、わるい','ii, warui','いい is irregular: よくない, よかった.','adj'],
+['wdesc','new, old','新しい、古い','あたらしい、ふるい','atarashii, furui','','adj'],
+['wdesc','spicy','辛い','からい','karai','','adj'],
+['food','How long is the wait?','どのくらい待ちますか','どのくらいまちますか','dono kurai machimasu ka','','masu'],
+['food','Do you have a reservation? (staff asks)','ご予約はされていますか','ごよやくはされていますか','goyoyaku wa sarete imasu ka'],
+['food','Non-smoking seats, please','禁煙席をお願いします','きんえんせきをおねがいします',"kin'en seki o onegai shimasu",'','particles'],
+['food','The counter is fine','カウンターでもいいです','カウンターでもいいです','kauntaa demo ii desu'],
+['food','Are you ready to order? (staff asks)','ご注文はお決まりですか','ごちゅうもんはおきまりですか','gochuumon wa okimari desu ka'],
+['food','I would like to order','注文をお願いします','ちゅうもんをおねがいします','chuumon o onegai shimasu','','particles'],
+['food','What is this?','これは何ですか','これはなんですか','kore wa nan desu ka','','desu'],
+['food','Is it spicy?','辛いですか','からいですか','karai desu ka','','adj'],
+['food','Without wasabi, please','わさび抜きでお願いします','わさびぬきでおねがいします','wasabi nuki de onegai shimasu','抜き (nuki) means "leave out": ねぎ抜き, no green onion.'],
+['food','Does this have meat in it?','これに肉は入っていますか','これににくははいっていますか','kore ni niku wa haitte imasu ka','Dashi broth is often made with fish even in vegetable dishes.'],
+['food','I am vegetarian','私はベジタリアンです','わたしはベジタリアンです','watashi wa bejitarian desu','','desu'],
+['food','Two draft beers, please','生ビールを二つお願いします','なまビールをふたつおねがいします','nama biiru o futatsu onegai shimasu','','particles'],
+['food','One more, please','もう一つお願いします','もうひとつおねがいします','mou hitotsu onegai shimasu'],
+['food','Can I get a refill?','おかわりできますか','おかわりできますか','okawari dekimasu ka','Rice and miso soup refills are often free at set-meal places.','can'],
+['food','Is that everything? (staff asks)','以上でよろしいですか','いじょうでよろしいですか','ijou de yoroshii desu ka','Answer: はい (yes).'],
+['food','Can we pay separately?','別々に払えますか','べつべつにはらえますか','betsubetsu ni haraemasu ka','','can'],
+['food','Can I take it home?','持ち帰りできますか','もちかえりできますか','mochikaeri dekimasu ka','','can'],
+['time','One, two, three (things)','一つ、二つ、三つ','ひとつ、ふたつ、みっつ','hitotsu, futatsu, mittsu','For counting things, as when ordering. Four, five: よっつ, いつつ.'],
+['wmenu','ramen','ラーメン','ラーメン','raamen'],
+['wmenu','udon (thick wheat noodles)','うどん','うどん','udon'],
+['wmenu','soba (buckwheat noodles)','そば','そば','soba'],
+['wmenu','sushi','寿司','すし','sushi'],
+['wmenu','sashimi (sliced raw fish)','刺身','さしみ','sashimi'],
+['wmenu','tempura','天ぷら','てんぷら','tenpura'],
+['wmenu','rice bowl with topping','丼','どんぶり','donburi','Often shortened to どん in dish names.'],
+['wmenu','beef rice bowl','牛丼','ぎゅうどん','gyuudon'],
+['wmenu','chicken and egg rice bowl','親子丼','おやこどん','oyakodon','Literally parent and child.'],
+['wmenu','pork cutlet rice bowl','カツ丼','カツどん','katsudon'],
+['wmenu','breaded pork cutlet','とんかつ','とんかつ','tonkatsu'],
+['wmenu','Japanese curry rice','カレーライス','カレーライス','karee raisu'],
+['wmenu','grilled chicken skewers','焼き鳥','やきとり','yakitori'],
+['wmenu','grill-your-own meat','焼き肉','やきにく','yakiniku'],
+['wmenu','sukiyaki (sweet soy hot pot)','すき焼き','すきやき','sukiyaki'],
+['wmenu','shabu-shabu (swish-cooked hot pot)','しゃぶしゃぶ','しゃぶしゃぶ','shabushabu'],
+['wmenu','savory pancake','お好み焼き','おこのみやき','okonomiyaki'],
+['wmenu','octopus balls','たこ焼き','たこやき','takoyaki'],
+['wmenu','dumplings','餃子','ぎょうざ','gyouza'],
+['wmenu','Japanese fried chicken','唐揚げ','からあげ','karaage'],
+['wmenu','edamame','枝豆','えだまめ','edamame'],
+['wmenu','miso soup','味噌汁','みそしる','misoshiru'],
+['wmenu','rice ball','おにぎり','おにぎり','onigiri'],
+['wmenu','set meal','定食','ていしょく','teishoku','Main dish with rice, miso soup and pickles.'],
+['wmenu','boxed meal','弁当','べんとう','bentou'],
+['wmenu','chef\'s choice','お任せ','おまかせ','omakase'],
+['wmenu','set, combo','セット','セット','setto'],
+['wmenu','lunch special','ランチ','ランチ','ranchi'],
+['wmenu','dessert','デザート','デザート','dezaato'],
+['wmenu','matcha (powdered green tea)','抹茶','まっちゃ','matcha'],
+['wmenu','ice cream','アイスクリーム','アイスクリーム','aisukuriimu'],
+['wmenu','green tea','お茶','おちゃ','ocha'],
+['wmenu','cold water (served free)','お冷','おひや','ohiya'],
+['wmenu','draft beer','生ビール','なまビール','nama biiru'],
+['wmenu','sake','日本酒','にほんしゅ','nihonshu'],
+['wmenu','shochu (distilled spirit)','焼酎','しょうちゅう','shouchuu'],
+['wmenu','whisky highball','ハイボール','ハイボール','haibooru'],
+['wmenu','oolong tea','ウーロン茶','ウーロンちゃ','uuroncha'],
+['wmenu','coffee','コーヒー','コーヒー','koohii'],
+['wmenu','juice','ジュース','ジュース','juusu'],
+['wmenu','all you can drink','飲み放題','のみほうだい','nomihoudai','Usually for a set time, such as 2 hours.'],
+['wmenu','all you can eat','食べ放題','たべほうだい','tabehoudai'],
+['wmenu','refill, second helping','おかわり','おかわり','okawari'],
+['wmenu','large portion','大盛り','おおもり','oomori','Regular: 並 (nami). Small: 小盛り (komori).'],
+['wmenu','pub-style restaurant','居酒屋','いざかや','izakaya'],
+['wmenu','small starter with a table charge','お通し','おとおし','otooshi','Served automatically at many izakaya and added to the bill.'],
+['wmenu','meal ticket','食券','しょっけん','shokken','Bought from a machine at the door at many ramen and set-meal shops.'],
+['wmenu','chopsticks','箸','はし','hashi'],
+['wmenu','wet hand towel','おしぼり','おしぼり','oshibori'],
+['wmenu','small sharing plate','取り皿','とりざら','torizara'],
+['wingr','meat','肉','にく','niku'],
+['wingr','beef','牛肉','ぎゅうにく','gyuuniku','On menus often just 牛 (gyuu).'],
+['wingr','pork','豚肉','ぶたにく','butaniku','On menus often 豚 (buta) or ポーク.'],
+['wingr','chicken','鶏肉','とりにく','toriniku','On menus often 鶏 or チキン.'],
+['wingr','fish','魚','さかな','sakana'],
+['wingr','shrimp','えび','えび','ebi'],
+['wingr','crab','かに','かに','kani'],
+['wingr','squid, octopus','いか、たこ','いか、たこ','ika, tako'],
+['wingr','tuna','まぐろ','まぐろ','maguro','Fatty tuna: とろ (toro).'],
+['wingr','salmon','サーモン','サーモン','saamon'],
+['wingr','eel','うなぎ','うなぎ','unagi'],
+['wingr','egg','卵','たまご','tamago'],
+['wingr','tofu','豆腐','とうふ','toufu'],
+['wingr','vegetables','野菜','やさい','yasai'],
+['wingr','green onion, onion','ねぎ、玉ねぎ','ねぎ、たまねぎ','negi, tamanegi'],
+['wingr','mushrooms','きのこ','きのこ','kinoko'],
+['wingr','seaweed','のり','のり','nori'],
+['wingr','wasabi','わさび','わさび','wasabi'],
+['wingr','soy sauce','しょうゆ','しょうゆ','shouyu'],
+['wingr','miso, sesame','味噌、ごま','みそ、ごま','miso, goma'],
+['wingr','milk','牛乳','ぎゅうにゅう','gyuunyuu'],
+['wingr','wheat','小麦','こむぎ','komugi','Common allergy label, with 卵 egg and 乳 dairy.'],
+['wingr','grilled, pan-fried','焼き','やき','yaki','As in 焼き鳥, 焼きそば.'],
+['wingr','deep-fried','揚げ','あげ','age','As in 唐揚げ.'],
+['wingr','raw, draft','生','なま','nama','As in 生ビール, 生卵 (raw egg).'],
+['wingr','simmered dish','煮物','にもの','nimono'],
+['wingr','steamed','蒸し','むし','mushi'],
+['wingr','sweet, salty','甘い、しょっぱい','あまい、しょっぱい','amai, shoppai','','adj'],
+['wingr','warm, cold (food and drinks)','温かい、冷たい','あたたかい、つめたい','atatakai, tsumetai','Iced drinks: アイス. Hot drinks: ホット.','adj'],
+['wingr','house special','特製','とくせい','tokusei'],
+['wingr','limited-time item','期間限定','きかんげんてい','kikan gentei'],
+['wingr','popular','人気','にんき','ninki','人気No.1 = most popular.'],
+['wingr','recommended','おすすめ','おすすめ','osusume'],
+['wingr','allergy','アレルギー','アレルギー','arerugii'],
+['wingr','tax included, before tax','税込、税抜','ぜいこみ、ぜいぬき','zeikomi, zeinuki','Menus may show either price.']
+];
+
+const LESSONS={
+es:[
+{id:'ser-estar',title:'To be: ser and estar',sum:'Two verbs for "to be" and when to use each one.',
+text:['Spanish splits "to be" in two. Ser is for what something is: identity, origin, profession, price, time. Estar is for where something is and how it is right now: location, condition, feelings.','A quick test: if it is a location, or it could change by tomorrow, use estar.'],
+head:['','ser','estar'],rows:[['yo (I)','soy','estoy'],['tú (you, casual)','eres','estás'],['usted / él / ella','es','está'],['nosotros (we)','somos','estamos'],['ustedes / ellos','son','están']],
+ex:[['Soy de Houston.','I am from Houston.'],['¿Dónde está el baño?','Where is the bathroom?'],['Es demasiado caro.','It is too expensive.'],['Estoy perdido.','I am lost.']],
+drill:[['I am from the US: ___ de Estados Unidos.',['Soy','Estoy'],0],['The hotel is close by: El hotel ___ cerca.',['es','está'],1],['What time is it? ¿Qué hora ___?',['es','está'],0],['The sink is clogged: El fregadero ___ tapado.',['es','está'],1]]},
+{id:'present',title:'Present tense: regular verbs',sum:'Drop -ar, -er or -ir and add an ending that shows who acts.',
+text:['Verbs are listed by their infinitive: hablar (to speak), comer (to eat), vivir (to live). Drop the last two letters and add the ending for the person.','The ending already says who, so Spanish usually drops the pronoun: hablo means "I speak". Use the usted form with strangers, staff and workers.'],
+head:['','hablar','comer','vivir'],rows:[['yo','hablo','como','vivo'],['tú','hablas','comes','vives'],['usted / él / ella','habla','come','vive'],['nosotros','hablamos','comemos','vivimos'],['ustedes / ellos','hablan','comen','viven']],
+ex:[['Hablo un poco de español.','I speak a little Spanish.'],['¿Habla inglés?','Do you speak English?'],['¿Trabaja los sábados?','Do you work on Saturdays?'],['¿El precio incluye los materiales?','Does the price include materials?']],
+drill:[['Do you speak English? ¿Usted ___ inglés?',['hablo','habla','hablan'],1],['We live here: Nosotros ___ aquí.',['vivimos','viven','vivo'],0],['I do not eat meat: No ___ carne.',['come','como','comes'],1]]},
+{id:'infinitive',title:'Can, want, need + a second verb',sum:'Conjugate one helper verb and leave the next verb unchanged.',
+text:['The easiest way to say almost anything: conjugate a helper verb, then add a verb in its dictionary form. This one pattern covers most travel and work requests.','Poder (can) and querer (want) change their stem: puedo, puede; quiero, quiere. Quisiera (I would like) is the polite version of quiero.'],
+head:['helper','I','you (usted)'],rows:[['poder (can)','puedo','puede'],['querer (want)','quiero','quiere'],['necesitar (need)','necesito','necesita'],['tener que (have to)','tengo que','tiene que']],
+ex:[['¿Puede repetirlo, por favor?','Can you repeat it, please?'],['¿Puedo pagar con tarjeta?','Can I pay by card?'],['Necesito cambiar la reservación.','I need to change the reservation.'],['Tiene que terminar el viernes.','You have to finish on Friday.']],
+drill:[['Can I pay by card? ¿___ pagar con tarjeta?',['Puedo','Puede','Pueden'],0],['I want to pay the bill: Quiero ___ la cuenta.',['pago','pagar','paga'],1],['Can you help me? ¿Me ___ ayudar?',['puedo','puede','podemos'],1]]},
+{id:'commands',title:'Polite commands with usted',sum:'Gire, siga, llame, limpie: telling someone what to do, politely.',
+text:['Take the yo form, drop the final -o, and switch the vowel: -ar verbs take -e, -er and -ir verbs take -a. Add por favor and it is polite.','For two or more people add -n: limpien. For "don\'t", put no in front: no se estacione. A few are irregular: ir becomes vaya, ser becomes sea.'],
+head:['verb','yo form','command'],rows:[['llamar (call)','llamo','llame'],['pintar (paint)','pinto','pinte'],['limpiar (clean)','limpio','limpie'],['tener (have)','tengo','tenga'],['hacer (do)','hago','haga'],['seguir (keep going)','sigo','siga'],['venir (come)','vengo','venga']],
+ex:[['Gire a la derecha.','Turn right.'],['Llame a la policía.','Call the police.'],['Por favor, tenga cuidado con el piso.','Please be careful with the floor.'],['Venga mañana a las ocho.','Come tomorrow at eight.']],
+drill:[['Please clean the kitchen: Por favor, ___ la cocina.',['limpia','limpie','limpio'],1],['Paint this wall: ___ esta pared.',['Pinte','Pinta','Pinto'],0],['Come early: ___ temprano.',['Viene','Venga','Vengo'],1]]},
+{id:'future',title:'Going to: ir a + verb',sum:'The everyday way to talk about plans and the near future.',
+text:['Conjugate ir (to go), add a, then the verb unchanged. It works just like English "going to".','Ir is irregular: voy, vas, va, vamos, van.'],
+head:['','ir','example'],rows:[['yo','voy','voy a pagar (I am going to pay)'],['tú','vas','vas a ver (you will see)'],['usted / él','va','va a llegar (he will arrive)'],['nosotros','vamos','vamos a comer (we will eat)'],['ustedes / ellos','van','van a terminar (they will finish)']],
+ex:[['¿A qué hora va a llegar mañana?','What time are you going to arrive tomorrow?'],['¿Cuánto va a costar en total?','How much is it going to cost in total?'],['Vamos a comer aquí.','We are going to eat here.']],
+drill:[['I am going to call tomorrow: ___ a llamar mañana.',['Va','Voy','Vamos'],1],['When are you all going to finish? ¿Cuándo ___ a terminar?',['van','va','voy'],0],['They are going to fix the roof: Van a ___ el techo.',['arreglan','arreglar','arregle'],1]]},
+{id:'past',title:'Past tense: what happened',sum:'The preterite for finished actions: I lost, they stole, you finished.',
+text:['For a completed action Spanish uses the preterite. The endings depend on the verb group, and the yo and usted forms carry a written accent.','Worth memorizing: fui (I went, I was), tuve (I had), hice (I did), estuvo (it was).'],
+head:['','terminar (-ar)','perder (-er / -ir)'],rows:[['yo','terminé','perdí'],['usted / él','terminó','perdió'],['nosotros','terminamos','perdimos'],['ustedes / ellos','terminaron','perdieron']],
+ex:[['Perdí mi pasaporte.','I lost my passport.'],['Me robaron la cartera.','They stole my wallet.'],['¿Ya terminó?','Did you finish already?'],['Estuvo delicioso.','It was delicious.']],
+drill:[['I missed the bus: ___ el autobús.',['Perdió','Perdí','Pierdo'],1],['Did you finish the job? ¿___ el trabajo?',['Terminó','Terminé','Termina'],0],['They arrived yesterday: ___ ayer.',['Llegó','Llegaron','Llegamos'],1]]},
+{id:'gustar',title:'Me gusta, me duele: backwards verbs',sum:'The thing is the subject and the person comes first: me, le, nos.',
+text:['In Spanish you do not like something; it pleases you. The thing is the subject, so the verb matches the thing: me gusta (one thing), me gustan (several).','Doler (to hurt) works the same way and matters at a doctor or pharmacy: me duele la cabeza, me duelen los pies.'],
+head:['to whom','gustar','doler'],rows:[['me (to me)','me gusta / gustan','me duele / duelen'],['le (to you, usted)','le gusta / gustan','le duele / duelen'],['nos (to us)','nos gusta / gustan','nos duele / duelen']],
+ex:[['Me duele aquí.','It hurts here.'],['Me duele la cabeza.','I have a headache.'],['¿Le gusta?','Do you like it?'],['Me gustan los tacos.','I like tacos.']],
+drill:[['My feet hurt: Me ___ los pies.',['duele','duelen'],1],['I like this color: Me ___ este color.',['gusta','gustan'],0],['Do you (usted) like the food? ¿___ gusta la comida?',['Me','Le','Nos'],1]]}
+],
+ja:[
+{id:'desu',title:'X は Y です: the basic sentence',sum:'Topic, then comment, then です. Add か to ask.',
+text:['Japanese puts the verb last. The simplest sentence is topic + は + comment + です: "As for X, it is Y".','To ask a question, add か at the end. Nothing else moves: トイレはどこですか means "As for the restroom, where is it?"','The particle は is the hiragana ha but is pronounced wa.'],
+head:['meaning','ending','romaji'],rows:[['is','〜です','desu'],['is not','〜じゃないです','ja nai desu'],['was','〜でした','deshita'],['question','〜ですか','desu ka']],
+ex:[['トイレはどこですか','toire wa doko desu ka','Where is the restroom?'],['これはいくらですか','kore wa ikura desu ka','How much is this?'],['二人です','futari desu','(We are) two people.']],
+drill:[['Where is the station? 駅はどこ___',['ですか','です','でした'],0],['The topic marker は is pronounced',['ha','wa','o'],1],['How do you turn a statement into a question?',['Add か at the end','Move the verb first','Add は at the start'],0]]},
+{id:'particles',title:'Particles: little words after nouns',sum:'は topic, を object, に destination, で place or means.',
+text:['Particles come after a word and mark its role, like prepositions placed after the noun. The order of the other words can shift, but the verb stays last.'],
+head:['particle','role','example'],rows:[['は wa','topic','駅は (as for the station)'],['を o','object of the verb','水を飲みます (drink water)'],['に ni','destination, time','京都に行きます (go to Kyoto)'],['で de','place of action, means','カードで払います (pay by card)'],['から / まで','from / up to','空港まで (as far as the airport)']],
+ex:[['東京駅に行きたいです','toukyou eki ni ikitai desu','I want to go to Tokyo Station.'],['カードで払えますか','kaado de haraemasu ka','Can I pay by card?'],['空港までいくらですか','kuukou made ikura desu ka','How much is it to the airport?']],
+drill:[['Go to Kyoto: 京都___行きます',['に','を','で'],0],['Water, please: お水___ください',['を','に','で'],0],['Pay by card: カード___払います',['に','で','は'],1]]},
+{id:'masu',title:'Polite verbs: ます, ません, ました',sum:'One polite form for now and the future, plus endings for not and did.',
+text:['Japanese verbs do not change for the person: 行きます means I go, you go, she goes, or will go. Context tells you who.','Change only the ending to say not, did, or did not. The part before ます stays the same.'],
+head:['','行きます (go)','食べます (eat)'],rows:[['do / will do','行きます ikimasu','食べます tabemasu'],['do not','行きません ikimasen','食べません tabemasen'],['did','行きました ikimashita','食べました tabemashita'],['did not','行きませんでした','食べませんでした'],['let us','行きましょう ikimashou','食べましょう tabemashou']],
+ex:[['この電車は京都に行きますか','kono densha wa kyouto ni ikimasu ka','Does this train go to Kyoto?'],['わかりません','wakarimasen','I do not understand.'],['パスポートをなくしました','pasupooto o nakushimashita','I lost my passport.'],['アメリカから来ました','amerika kara kimashita','I came from America.']],
+drill:[['I did not eat: 食べ___',['ません','ました','ませんでした'],2],['I understand: わかり___',['ます','ません','ました'],0],['Let us go: 行き___',['ましょう','ました','ません'],0]]},
+{id:'te',title:'Please do: te-form + ください',sum:'Change a verb to its te-form and add ください to make a request.',
+text:['The te-form links actions and makes requests. Add ください (kudasai, please) to ask someone to do something.','The change depends on how the dictionary form ends. Verbs like 食べる that end in -eru or -iru usually drop the final る and add て. Others change by sound, as in the table. Irregular: する becomes して, 来る becomes 来て (kite), 行く becomes 行って.'],
+head:['dictionary form ends in','te-form','example'],rows:[['-る (食べる type)','-て','食べる → 食べて'],['-う, -つ, -る','-って','待つ → 待って'],['-む, -ぶ, -ぬ','-んで','呼ぶ → 呼んで'],['-く','-いて','書く → 書いて'],['-ぐ','-いで','泳ぐ → 泳いで'],['-す','-して','話す → 話して']],
+ex:[['ゆっくり話してください','yukkuri hanashite kudasai','Please speak slowly.'],['警察を呼んでください','keisatsu o yonde kudasai','Please call the police.'],['ちょっと待ってください','chotto matte kudasai','Please wait a moment.']],
+drill:[['Please wait (待つ): 待___ください',['って','んで','いて'],0],['Please call (呼ぶ):',['呼ってください','呼んでください','呼いてください'],1],['Please eat (食べる):',['食べってください','食べてください','食べんでください'],1]]},
+{id:'tai',title:'Want to: 〜たいです',sum:'Swap ます for たいです to say what you want to do.',
+text:['Take the polite form, drop ます, and add たいです: 行きます becomes 行きたいです (I want to go).','It changes like an adjective: たくないです means do not want to, たかったです means wanted to. Use it about yourself; asking others what they want this way can sound blunt.'],
+head:['polite','want to','do not want to'],rows:[['行きます','行きたいです','行きたくないです'],['食べます','食べたいです','食べたくないです'],['見ます','見たいです','見たくないです'],['買います','買いたいです','買いたくないです']],
+ex:[['東京駅に行きたいです','toukyou eki ni ikitai desu','I want to go to Tokyo Station.'],['お寿司を食べたいです','osushi o tabetai desu','I want to eat sushi.'],['富士山を見たいです','fujisan o mitai desu','I want to see Mount Fuji.']],
+drill:[['I want to buy: 買い___',['たいです','ます','ません'],0],['I do not want to go: 行き___',['たいです','たくないです','ました'],1],['From 見ます, "want to see" is',['見たいです','見ますたい','見ってたい'],0]]},
+{id:'can',title:'Can: the potential form',sum:'Can I pay by card? Can you speak English? How to say "able to".',
+text:['For most verbs ending in -u, change the final u sound to e and add る: 払う becomes 払える, 話す becomes 話せる, 買う becomes 買える. Polite: 払えます.','Verbs like 食べる and 見る add られる: 食べられます. Irregular: する becomes できる. Cannot: change ます to ません.'],
+head:['verb','can (polite)','cannot'],rows:[['払う pay','払えます','払えません'],['話す speak','話せます','話せません'],['買う buy','買えます','買えません'],['食べる eat','食べられます','食べられません'],['する do','できます','できません']],
+ex:[['英語を話せますか','eigo o hanasemasu ka','Can you speak English?'],['カードで払えますか','kaado de haraemasu ka','Can I pay by card?'],['豚肉が食べられません','butaniku ga taberaremasen','I cannot eat pork.'],['免税できますか','menzei dekimasu ka','Can I shop tax-free?']],
+drill:[['Can I buy it? 買___か',['えます','られます','います'],0],['I cannot eat: 食べ___',['られません','えません','ません'],0],['"Can do" (する) is',['できます','しえます','されます'],0]]},
+{id:'adj',title:'Adjectives: おいしい, おいしくない, おいしかった',sum:'い adjectives change their own ending for not and past.',
+text:['Most describing words end in い. Keep です at the end for politeness, but change the い itself to make the negative or the past.','The one irregular: いい (good) becomes よくない (not good) and よかった (was good).'],
+head:['','おいしい (tasty)','遠い (far)'],rows:[['is','おいしいです','遠いです'],['is not','おいしくないです','遠くないです'],['was','おいしかったです','遠かったです'],['was not','おいしくなかったです','遠くなかったです']],
+ex:[['おいしかったです','oishikatta desu','It was delicious.'],['遠いですか','tooi desu ka','Is it far?'],['高くないです','takaku nai desu','It is not expensive.']],
+drill:[['It was delicious: おいし___です',['かった','くない','い'],0],['It is not far: 遠___です',['くない','かった','い'],0],['It was good (いい):',['いかったです','よかったです','よくないです'],1]]}
+]};
+
+const hid=s=>{let h=5381;for(const ch of s)h=((h*33)^ch.codePointAt(0))>>>0;return h.toString(36)};
+const DECK={
+ es:ES.map(([c,en,t,n,g])=>({id:hid(t),c,en,t,k:t,r:'',n:n||'',g:g||''})),
+ ja:JA.map(([c,en,t,k,r,n,g])=>({id:hid(t),c,en,t,k,r,n:n||'',g:g||''}))
+};
+const LNAME={es:'Spanish',ja:'Japanese'};
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const DAY=864e5, IV=[0,1,2,4,8,16,32,64,120];
+const KEY='phrasecards.v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+const DEF={v:1,cards:{es:{},ja:{}},les:{es:{},ja:{}},kana:{},set:{lang:'es',mode:'cards',dir:'en',roma:true,newPer:10,cats:{es:[],ja:[]},voice:{es:'',ja:''},kscript:'h',kview:'chart',kset:['a','ka']}};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.cards){S=JSON.parse(JSON.stringify(DEF))}
+S.les=S.les||{es:{},ja:{}};S.kana=S.kana||{};S.set=Object.assign({},DEF.set,S.set||{});
+const L=()=>S.set.lang;
+
+// ---------- sync ----------
+let docRef=null, ready=false, dirty=false, busy=false, timer=null;
+function setSync(t){const el=$('#sync');if(el)el.textContent=t}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){saveLocal();dirty=true;if(ready){clearTimeout(timer);timer=setTimeout(push,1500)}}
+async function push(){
+ if(!docRef||!ready||busy||!dirty)return;
+ busy=true;dirty=false;
+ try{await docRef.set({cards:S.cards,les:S.les,kana:S.kana,at:Date.now()});setSync('Progress synced to your account.')}
+ catch(e){dirty=true;setSync('Could not sync just now; progress is kept on this device.')}
+ busy=false; if(dirty){clearTimeout(timer);timer=setTimeout(push,3000)}
+}
+function merge(r){
+ if(!r)return;
+ for(const l of ['es','ja']){
+  const a=S.cards[l]||(S.cards[l]={}),b=(r.cards&&r.cards[l])||{};
+  for(const id in b){if(!a[id]||(b[id].u||0)>(a[id].u||0))a[id]=Object.assign({},b[id])}
+  const la=S.les[l]||(S.les[l]={}),lb=(r.les&&r.les[l])||{};
+  for(const id in lb){if(la[id]==null||lb[id]>la[id])la[id]=lb[id]}
+ }
+ const ka=r.kana||{};for(const id in ka){if(!S.kana[id]||(ka[id].u||0)>(S.kana[id].u||0))S.kana[id]=Object.assign({},ka[id])}
+ saveLocal();
+}
+(async()=>{
+ try{
+  if(!window.claude)return;
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+  if(!db||!user)return;
+  const uid=await user.id(); if(!uid)return;
+  docRef=db.doc('data/users/'+uid+'/progress');
+  const snap=await Promise.race([docRef.get(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000))]);
+  if(snap.exists){merge(snap.data())}
+  if(snap.exists||!(snap.metadata&&snap.metadata.fromCache)){ready=true;setSync('Progress synced to your account, so it follows you across devices.');buildQueue();render();if(dirty)push()}
+ }catch(e){setSync('Progress saved on this device only.')}
+})();
+
+// ---------- audio ----------
+let tts=null, voices=[];
+(async()=>{try{if(window.claude)tts=await claude.use('tts')}catch(e){}setTimeout(audioInfo,0)})();
+const voicesFor=l=>voices.filter(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(l));
+function loadVoices(){try{voices=window.speechSynthesis?speechSynthesis.getVoices():[]}catch(e){voices=[]}fillVoices()}
+function pickVoice(l){const vs=voicesFor(l),w=S.set.voice[l];return vs.find(v=>v.name===w)||(l==='es'&&(vs.find(v=>/es.mx/i.test(v.lang))||vs.find(v=>/es.us/i.test(v.lang))))||vs[0]||null}
+let speakTok=0;
+function phoneSpeak(text,slow,onfail){
+ const l=L(),v=pickVoice(l),ss=window.speechSynthesis;
+ if(!ss||(voices.length&&!v)){onfail();return}
+ try{
+  if(ss.speaking||ss.pending)ss.cancel();
+  try{ss.resume()}catch(e){}
+  const u=new SpeechSynthesisUtterance(text);
+  if(v)u.voice=v;u.lang=v?v.lang:(l==='es'?'es-MX':'ja-JP');u.rate=slow?0.5:0.9;u.volume=1;
+  let started=false;const tok=++speakTok;
+  u.onstart=()=>{started=true};
+  u.onerror=e=>{if(!started&&tok===speakTok&&e.error!=='interrupted'&&e.error!=='canceled'){speakTok++;onfail()}};
+  ss.speak(u);
+  setTimeout(()=>{if(!started&&tok===speakTok&&!ss.speaking){speakTok++;try{ss.cancel()}catch(e){}onfail()}},2500);
+ }catch(e){onfail()}
+}
+function claudeSpeak(text,slow,onfail){
+ if(!tts){onfail();return}
+ try{if(window.speechSynthesis&&speechSynthesis.speaking)speechSynthesis.cancel()}catch(e){}
+ tts.speak(text,{language:L(),rate:slow?0.7:1}).catch(e=>{const c=e&&e.code;if(c==='not_granted'||c==='unavailable'||c==='rate_limited'||c==='busy')onfail()});
+}
+const KT={a:'あ',i:'い',u:'う',e:'え',o:'お',ka:'か',ki:'き',ku:'く',ke:'け',ko:'こ',sa:'さ',shi:'し',su:'す',se:'せ',so:'そ',ta:'た',chi:'ち',tsu:'つ',te:'て',to:'と',na:'な',ni:'に',nu:'ぬ',ne:'ね',no:'の',ha:'は',hi:'ひ',fu:'ふ',he:'へ',ho:'ほ',ma:'ま',mi:'み',mu:'む',me:'め',mo:'も',ya:'や',yu:'ゆ',yo:'よ',ra:'ら',ri:'り',ru:'る',re:'れ',ro:'ろ',wa:'わ',wo:'を',ga:'が',gi:'ぎ',gu:'ぐ',ge:'げ',go:'ご',za:'ざ',ji:'じ',zu:'ず',ze:'ぜ',zo:'ぞ',da:'だ',de:'で',do:'ど',ba:'ば',bi:'び',bu:'ぶ',be:'べ',bo:'ぼ',pa:'ぱ',pi:'ぴ',pu:'ぷ',pe:'ぺ',po:'ぽ',kya:'きゃ',kyu:'きゅ',kyo:'きょ',sha:'しゃ',shu:'しゅ',sho:'しょ',she:'しぇ',cha:'ちゃ',chu:'ちゅ',cho:'ちょ',che:'ちぇ',nya:'にゃ',nyu:'にゅ',nyo:'にょ',hya:'ひゃ',hyu:'ひゅ',hyo:'ひょ',mya:'みゃ',myu:'みゅ',myo:'みょ',rya:'りゃ',ryu:'りゅ',ryo:'りょ',gya:'ぎゃ',gyu:'ぎゅ',gyo:'ぎょ',ja:'じゃ',ju:'じゅ',jo:'じょ',bya:'びゃ',byu:'びゅ',byo:'びょ',pya:'ぴゃ',pyu:'ぴゅ',pyo:'ぴょ',fa:'ふぁ',fi:'ふぃ',fe:'ふぇ',fo:'ふぉ',ti:'てぃ',di:'でぃ'};
+function r2k(w){
+ w=w.toLowerCase().replace(/[^a-z']/g,'');let o='',i=0;
+ while(i<w.length){
+  const c=w[i],n=w[i+1];
+  if(c==="'"){i++;continue}
+  if(c==='n'&&n==="'"){o+='ん';i+=2;continue}
+  if(c==='n'&&(n===undefined||!'aiueoy'.includes(n))){o+='ん';i+=(n==='n'&&w[i+2]&&'aiueoy'.includes(w[i+2]))?1:(n==='n'?2:1);continue}
+  if((c===n&&!'aiueon'.includes(c))||(c==='t'&&n==='c')){o+='っ';i++;continue}
+  let hit=false;for(const k of [3,2,1]){const x=w.substr(i,k);if(KT[x]){o+=KT[x];i+=k;hit=true;break}}
+  if(!hit)i++;
+ }
+ return o;
+}
+let ROMAP=null;
+function slowText(t){
+ const l=L();
+ if(l==='ja'){
+  if(!ROMAP){ROMAP={};DECK.ja.forEach(c=>{ROMAP[c.t]=c.r;ROMAP[c.k]=c.r});LESSONS.ja.forEach(x=>x.ex.forEach(e=>{ROMAP[e[0]]=e[1]}))}
+  const r=ROMAP[t];
+  if(!r)return t;
+  const w=r.split(/[\s,]+/).filter(Boolean).map(r2k).filter(Boolean);
+  if(w.length>1)return w.join('、 ');
+  const m=[];for(const ch of (w[0]||'')){if(m.length&&'ゃゅょぁぃぅぇぉっ'.includes(ch))m[m.length-1]+=ch;else m.push(ch)}
+  return m.length>1&&m.length<=8?m.join('、 '):t;
+ }
+ try{if(window.Intl&&Intl.Segmenter){const w=[...new Intl.Segmenter('es',{granularity:'word'}).segment(t)].filter(x=>x.isWordLike).map(x=>x.segment);if(w.length>1)return w.join(', ')}}catch(e){}
+ return t.split(/\s+/).join(', ');
+}
+function say(text,slow){
+ let clean=text.replace(/[()]/g,'');if(slow)clean=slowText(clean);
+ const eng='phone';
+ const none=()=>flash('No sound? Check that your iPhone is not on Silent (ringer on) and the volume is up.');
+ if(eng==='claude')claudeSpeak(clean,slow,()=>phoneSpeak(clean,slow,none));
+ else if(eng==='phone')phoneSpeak(clean,slow,none);
+ else phoneSpeak(clean,slow,()=>claudeSpeak(clean,slow,none));
+}
+function flash(t){const s=$('#stats');s.textContent=t}
+
+// ---------- spaced repetition ----------
+let q=[], revealed=false;
+function pool(){const sel=S.set.cats[L()];return DECK[L()].filter(c=>!sel.length||sel.includes(c.c))}
+function buildQueue(){
+ const now=Date.now(),cs=S.cards[L()],p=pool();
+ const due=p.filter(x=>cs[x.id]&&cs[x.id].due<=now).sort((a,b)=>cs[a.id].due-cs[b.id].due);
+ const fresh=p.filter(x=>!cs[x.id]).slice(0,+S.set.newPer||10);
+ q=due.concat(fresh);revealed=false;
+}
+function grade(c,g){
+ const cs=S.cards[L()],o=Object.assign({b:0,r:0,w:0},cs[c.id]),now=Date.now();
+ if(g===0){o.b=0;o.w++;o.due=now+6e4}
+ else{o.b=Math.min(IV.length-1,o.b+(g===2?2:1));o.r++;o.due=now+IV[o.b]*DAY-36e5}
+ o.u=now;cs[c.id]=o;save();
+}
+
+// ---------- matching for speaking ----------
+function lev(a,b){a=Array.from(a);b=Array.from(b);const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=[];for(let j=0;j<=n;j++)p[j]=j;for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const ratio=(a,b)=>(!a.length&&!b.length)?1:1-lev(a,b)/Math.max(Array.from(a).length,Array.from(b).length);
+const deacc=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const esWords=s=>deacc(s).replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(Boolean);
+const hira=s=>s.replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60));
+const jaN=s=>hira(s.normalize('NFKC')).replace(/[\s、。,.!?・「」…ー~\-]/g,'');
+const roN=s=>deacc(s).replace(/[^a-z]/g,'').replace(/ou/g,'o').replace(/oo/g,'o').replace(/uu/g,'u').replace(/ee/g,'e').replace(/ii/g,'i');
+function score(c,said){
+ if(L()==='es')return ratio(esWords(said).join(' '),esWords(c.t).join(' '));
+ const a=jaN(said);let s=Math.max(ratio(a,jaN(c.t)),ratio(a,jaN(c.k)));
+ const r=roN(said);if(r.length>1)s=Math.max(s,ratio(r,roN(c.r)));
+ return s;
+}
+
+// ---------- rendering ----------
+const stage=$('#stage');
+function targetHTML(c){
+ if(L()==='ja')return `<div class="target" lang="ja">${esc(c.t)}</div>${c.k!==c.t?`<div class="kana" lang="ja">${esc(c.k)}</div>`:''}${S.set.roma?`<div class="roma">${esc(c.r)}</div>`:''}`;
+ return `<div class="target" lang="es">${esc(c.t)}</div>`;
+}
+const noteHTML=c=>c.n?`<div class="note">${esc(c.n)}</div>`:'';
+function glinkHTML(c){if(!c.g)return'';const x=LESSONS[L()].find(y=>y.id===c.g);return x?`<button class="glink" data-act="glink" data-id="${esc(c.g)}">Grammar: ${esc(x.title)}</button>`:''}
+const audioHTML=`<div class="audio"><button class="btn" data-act="play">${ICON}Play</button><button class="btn" data-act="slow">${ICON}Slow</button></div>`;
+
+function renderChips(){
+ const el=$('#chips');
+ if(S.set.mode==='grammar'||S.set.mode==='kana'){el.hidden=true;return}
+ el.hidden=false;
+ const sel=S.set.cats[L()],have=[...new Set(DECK[L()].map(c=>c.c))];
+ const chip=k=>`<button class="chip" data-cat="${k}" aria-pressed="${sel.includes(k)}">${esc(CATS[k].replace(' words',''))}</button>`;
+ const W=['wcore','wverb','wdesc','whouse','wmenu','wingr'],ph=have.filter(k=>!W.includes(k)),wd=have.filter(k=>W.includes(k));
+ el.innerHTML=`<div class="cgrp"><span class="cgl">Phrases</span><button class="chip" data-cat="" aria-pressed="${!sel.length}">All</button>${ph.map(chip).join('')}</div><div class="cgrp"><span class="cgl">Words</span>${wd.map(chip).join('')}</div>`;
+}
+function nextDueText(){
+ const cs=S.cards[L()],now=Date.now();let m=Infinity;
+ for(const c of pool()){const o=cs[c.id];if(o&&o.due>now&&o.due<m)m=o.due}
+ if(m===Infinity)return'';
+ const h=(m-now)/36e5;
+ return h<1?'Next review in under an hour.':h<24?`Next review in about ${Math.round(h)} hours.`:`Next review in about ${Math.round(h/24)} days.`;
+}
+function renderCards(){
+ if(!q.length){
+  stage.innerHTML=`<div class="card"><div class="cat">${esc(LNAME[L()])}</div><div class="prompt">All caught up for these topics.</div><p class="roma">${esc(nextDueText())} Pick more topics above, or keep going with a mixed review.</p><div class="grow"></div><button class="btn pri" data-act="ahead">Review 15 random cards</button></div>`;
+  return;
+ }
+ const c=q[0],en=S.set.dir==='en',isNew=!S.cards[L()][c.id];
+ const front=en?`<div class="prompt">${esc(c.en)}</div>`:targetHTML(c)+audioHTML;
+ const back=en?targetHTML(c)+audioHTML+noteHTML(c)+glinkHTML(c):`<div class="prompt">${esc(c.en)}</div>`+noteHTML(c)+glinkHTML(c);
+ stage.innerHTML=`<div class="card"><div class="cat">${esc(CATS[c.c])}${isNew?' · new':''}</div>${front}<div class="grow"></div>${revealed?'<div class="hr"></div>'+back:''}</div>`+
+ (revealed?`<div class="grades"><button class="btn" data-act="g0">Again<small>missed it</small></button><button class="btn pri" data-act="g1">Good<small>got it</small></button><button class="btn" data-act="g2">Easy<small>instant</small></button></div>`:`<button class="btn pri wide" data-act="reveal">Show answer</button>`);
+}
+
+let lc=null,opts=[],picked=-1,answered=false,peek=false,lt={ok:0,n:0};
+function nextListen(){
+ const p=pool();lc=pick(p);
+ const same=shuffle(DECK[L()].filter(x=>x.en!==lc.en&&x.c===lc.c)),other=shuffle(DECK[L()].filter(x=>x.en!==lc.en&&x.c!==lc.c));
+ opts=shuffle([lc].concat(same.concat(other).slice(0,3)));picked=-1;answered=false;peek=false;
+}
+function renderListen(){
+ if(!lc)nextListen();
+ const c=lc;
+ stage.innerHTML=`<div class="card"><div class="cat">Listen, then choose what it means · ${esc(CATS[c.c])}</div>
+ <div class="audio center"><button class="big" data-act="play" aria-label="Play the phrase">${ICON}</button></div>
+ <div class="audio center"><button class="btn" data-act="slow">Slow</button><button class="btn" data-act="peek">${peek?'Hide text':'Show text'}</button></div>
+ ${(peek||answered)?targetHTML(c):''}
+ <div class="opts">${opts.map((o,i)=>`<button class="btn opt ${answered?(o===c?'ok':(i===picked?'no':'')):''}" data-act="opt" data-i="${i}" ${answered?'disabled':''}>${esc(o.en)}</button>`).join('')}</div>
+ ${answered?noteHTML(c)+glinkHTML(c)+`<button class="btn pri" data-act="nextL">Next</button>`:''}</div>`;
+}
+
+let sc=null,said='',res=null,spPeek=false,st={sum:0,n:0};
+function nextSpeak(){
+ const p=pool(),cs=S.cards[L()],seen=p.filter(x=>cs[x.id]);
+ sc=pick(seen.length>=5?seen:p);said='';res=null;spPeek=false;
+}
+function renderSpeak(){
+ if(!sc)nextSpeak();
+ const c=sc,ja=L()==='ja',hide=S.set.memory&&!spPeek&&!res;
+ const hint=ja?'Tap the box, switch your keyboard to Japanese with the globe key, tap the keyboard microphone and say it. Typing kana or romaji also works.':'Tap the box, switch your keyboard to Spanish with the globe key, tap the keyboard microphone and say it. Or type it.';
+ let out='';
+ if(res!==null){
+  const pct=Math.round(res*100);
+  const verdict=pct>=90?'Excellent. The phone understood you.':pct>=70?'Close. Listen again and repeat.':'Not quite. Try the slow version.';
+  let words='';
+  if(!ja){const got=new Set(esWords(said));words=`<div class="words" lang="es">${c.t.split(/\s+/).map(w=>{const n=esWords(w);const ok=!n.length||n.every(x=>got.has(x));return `<span class="${ok?'w-ok':'w-no'}">${esc(w)}</span>`}).join(' ')}</div>`}
+  out=`<div class="hr"></div><div class="meter" role="img" aria-label="${pct} percent match"><i style="width:${pct}%"></i></div><div class="verdict">${pct}% match. ${verdict}</div>${words}<div class="roma">Heard: ${esc(said)}</div>`;
+ }
+ stage.innerHTML=`<div class="card"><div class="cat">Say it in ${LNAME[L()]} · ${esc(CATS[c.c])}</div>
+ <div class="prompt">${esc(c.en)}</div>
+ ${hide?`<button class="btn" data-act="spPeek">Show the phrase</button>`:targetHTML(c)}
+ ${audioHTML}
+ <label class="tog"><input type="checkbox" data-act="mem" ${S.set.memory?'checked':''}> Hide the phrase until I try</label>
+ <label class="lbl" for="said">${hint}</label>
+ <textarea id="said" lang="${L()}" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false">${esc(said)}</textarea>
+ <div class="audio"><button class="btn pri" data-act="check">Check</button><button class="btn" data-act="nextS">Next phrase</button></div>
+ ${out}${res!==null?noteHTML(c)+glinkHTML(c):''}</div>`;
+}
+
+let lesson=null,dAns={};
+function renderGrammar(){
+ const Ls=LESSONS[L()],done=S.les[L()]||{};
+ if(!lesson){
+  stage.innerHTML=`<p class="roma" style="margin:14px 0 0">Short lessons on the verb forms used in your cards. Each ends with a quick check.${L()==='ja'?' New to Japanese writing? Learn the letters in the Kana tab first.':''}</p><div class="lessons">${Ls.map(x=>`<button class="lesson" data-act="lesson" data-id="${x.id}"><span class="lt"><b>${esc(x.title)}</b><span>${esc(x.sum)}</span></span>${done[x.id]!=null?`<span class="lb">${done[x.id]}/${x.drill.length}</span>`:''}</button>`).join('')}</div>`;
+  return;
+ }
+ const x=Ls.find(y=>y.id===lesson),ja=L()==='ja';
+ const n=x.drill.length,answeredAll=Object.keys(dAns).length===n,right=x.drill.filter((d,i)=>dAns[i]===d[2]).length;
+ stage.innerHTML=`<button class="back" data-act="lessons">‹ All lessons</button><article class="card lessonv">
+ <h2>${esc(x.title)}</h2>${x.text.map(p=>`<p>${esc(p)}</p>`).join('')}
+ <div class="scroll"><table><thead><tr>${x.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(r=>`<tr>${r.map(c=>`<td lang="${ja?'ja':'es'}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <h3>Examples</h3><ul class="exs">${x.ex.map((e,i)=>`<li><button class="mini" data-act="sayx" data-i="${i}" aria-label="Play example">${ICON}</button><div><div class="ext" lang="${L()}">${esc(e[0])}</div>${ja&&S.set.roma?`<div class="roma">${esc(e[1])}</div>`:''}<div class="exe">${esc(ja?e[2]:e[1])}</div></div></li>`).join('')}</ul>
+ <h3>Check yourself</h3>${x.drill.map((d,i)=>`<div class="dq"><p>${esc(d[0])}</p><div class="dopts">${d[1].map((o,j)=>{const a=dAns[i];const cls=a==null?'':(j===d[2]?'ok':(j===a?'no':''));return `<button class="btn opt ${cls}" data-act="dpick" data-q="${i}" data-j="${j}" ${a!=null?'disabled':''}>${esc(o)}</button>`}).join('')}</div></div>`).join('')}
+ ${answeredAll?`<p class="verdict">${right} of ${n} right.</p><div class="audio"><button class="btn" data-act="dretry">Try again</button><button class="btn pri" data-act="practice">Practice these cards</button></div>`:''}
+ </article>`;
+}
+
+
+// ---------- kana ----------
+const KROWS=[
+['a','a','あ い う え お','ア イ ウ エ オ','a i u e o'],
+['ka','ka','か き く け こ','カ キ ク ケ コ','ka ki ku ke ko'],
+['sa','sa','さ し す せ そ','サ シ ス セ ソ','sa shi su se so'],
+['ta','ta','た ち つ て と','タ チ ツ テ ト','ta chi tsu te to'],
+['na','na','な に ぬ ね の','ナ ニ ヌ ネ ノ','na ni nu ne no'],
+['ha','ha','は ひ ふ へ ほ','ハ ヒ フ ヘ ホ','ha hi fu he ho'],
+['ma','ma','ま み む め も','マ ミ ム メ モ','ma mi mu me mo'],
+['ya','ya','や _ ゆ _ よ','ヤ _ ユ _ ヨ','ya _ yu _ yo'],
+['ra','ra','ら り る れ ろ','ラ リ ル レ ロ','ra ri ru re ro'],
+['wa','wa','わ _ _ _ を','ワ _ _ _ ヲ','wa _ _ _ wo'],
+['n','wa','ん','ン','n'],
+['ga','dak','が ぎ ぐ げ ご','ガ ギ グ ゲ ゴ','ga gi gu ge go'],
+['za','dak','ざ じ ず ぜ ぞ','ザ ジ ズ ゼ ゾ','za ji zu ze zo'],
+['da','dak','だ ぢ づ で ど','ダ ヂ ヅ デ ド','da ji zu de do'],
+['ba','dak','ば び ぶ べ ぼ','バ ビ ブ ベ ボ','ba bi bu be bo'],
+['pa','dak','ぱ ぴ ぷ ぺ ぽ','パ ピ プ ペ ポ','pa pi pu pe po'],
+['kya','yoon','きゃ きゅ きょ','キャ キュ キョ','kya kyu kyo'],
+['sha','yoon','しゃ しゅ しょ','シャ シュ ショ','sha shu sho'],
+['cha','yoon','ちゃ ちゅ ちょ','チャ チュ チョ','cha chu cho'],
+['nya','yoon','にゃ にゅ にょ','ニャ ニュ ニョ','nya nyu nyo'],
+['hya','yoon','ひゃ ひゅ ひょ','ヒャ ヒュ ヒョ','hya hyu hyo'],
+['mya','yoon','みゃ みゅ みょ','ミャ ミュ ミョ','mya myu myo'],
+['rya','yoon','りゃ りゅ りょ','リャ リュ リョ','rya ryu ryo'],
+['gya','yoon','ぎゃ ぎゅ ぎょ','ギャ ギュ ギョ','gya gyu gyo'],
+['ja','yoon','じゃ じゅ じょ','ジャ ジュ ジョ','ja ju jo'],
+['bya','yoon','びゃ びゅ びょ','ビャ ビュ ビョ','bya byu byo'],
+['pya','yoon','ぴゃ ぴゅ ぴょ','ピャ ピュ ピョ','pya pyu pyo']
+];
+const KSETS=['a','ka','sa','ta','na','ha','ma','ya','ra','wa','dak','yoon'];
+const HOOK={
+'あ':'An apple speared on a stick: "ah!"','い':'Two eels swimming side by side: "ee".','う':'Someone doubled over saying "oof".','え':'A dancer kicking one leg out: "eh?"','お':'A golfer yelling "oh!" as the ball flies off.',
+'か':'A blade making a cut with a spark flying off: "ka-chop".','き':'A key with two teeth.','く':'An open cuckoo beak.','け':'A keg standing next to its tap.','こ':'Two koi fish swimming one above the other.',
+'さ':'Like き missing one bar: a sad key.','し':'A shepherd\'s hook.','す':'A swing that loops around once.','せ':'A mouth with a tooth showing, saying "say".','そ':'A zigzag thread being sewn.',
+'た':'Looks like the letters t and a written side by side.','ち':'A cheerleader\'s backward 5: "chee!"','つ':'A tsunami wave rolling over.','て':'Te means hand: an arm reaching out.','と':'A toe with a thorn stuck in it.',
+'な':'A knot tied at the bottom of a cross: "na".','に':'A knee next to two lines: "ni".','ぬ':'Noodles with chopsticks; ends in a loop (め does not).','ね':'A cat (neko) with a curled tail; ends in a loop.','の':'One swirl, like a "no entry" sign.',
+'は':'"Ha!" A stick and a laughing loop.','ひ':'A wide grin: "hee hee".','ふ':'Mount Fuji with clouds around it.','へ':'A small hill: "hey, climb it".','ほ':'Like は with a roof bar: a house, ho-me.',
+'ま':'Mama with a knot tied at the bottom.','み':'Looks like the number 21: "me at 21".','む':'A cow mooing, tail curling out.','め':'An eye (me); like ぬ but no loop.','も':'A fish hook catching more fish.',
+'や':'A yak\'s horn.','ゆ':'A fish swimming in a "u" shaped bowl: "you".','よ':'A yo-yo hanging from a string.',
+'ら':'A rabbit sitting with one ear up.','り':'Two reeds by a river.','る':'A route that loops back at the end (ろ has no loop).','れ':'A kneeling man kicking out (ね loops, わ curls in).','ろ':'A road with no loop at the end (る has one).',
+'わ':'A swan with its neck curled in (れ kicks out).','を':'Someone tripping: "whoa!" Used only as the particle o.','ん':'A cursive letter n.',
+'ア':'An axe.','イ':'An easel leaning over.','ウ':'Like う with a roof on top.','エ':'A steel girder, like an elevator rail.','オ':'An opera singer with arms spread wide.',
+'カ':'Like か without the spark.','キ':'A key with three teeth.','ク':'A cook\'s cap seen from the side.','ケ':'Looks like a tilted letter K.','コ':'A box corner missing one side.',
+'サ':'A sign on two posts: "sa".','シ':'She smiles: dots on the left, last stroke sweeps up (compare ツ).','ス':'A sumo wrestler with legs apart.','セ':'Like せ drawn with straight lines.','ソ':'A needle sewing downward: strokes come from the top (compare ン).',
+'タ':'Like ク with an extra stroke: "ta-da!"','チ':'A cheerleader holding up a pompom.','ツ':'Dots across the top, last stroke falls from top right (compare シ).','テ':'A telephone pole with wires.','ト':'A totem pole with one branch.',
+'ナ':'A knife crossing a line.','ニ':'Two lines, and ni means two.','ヌ':'Chopsticks picking up a noodle.','ネ':'A neck brace on a post.','ノ':'A single slash: "No!"',
+'ハ':'A laughing open mouth: "ha".','ヒ':'A heel kicking out.','フ':'A hook, like a simplified ふ.','ヘ':'The same small hill as へ.','ホ':'A holy cross with two marks beside it.',
+'マ':'Mama\'s bent arm.','ミ':'Three lines: "me, three times".','ム':'A cow\'s face going "moo".','メ':'An X across an eye (me).','モ':'Like も without the hook.',
+'ヤ':'Like や, the yak\'s horn again.','ユ':'A U-turn sign.','ヨ':'A backward E: "yo".',
+'ラ':'Like ら with a flat top.','リ':'Like り, two reeds.','ル':'Two roots growing down.','レ':'A leaning letter L.','ロ':'A square road block.',
+'ワ':'Like ク with a flat top: "wa".','ヲ':'Like ワ with an extra bar. Rare.','ン':'A dot and a stroke rising from the bottom (compare ソ).'
+};
+const KI={h:[],k:[]},KBY={};
+for(const [row,set,h,k,r] of KROWS){const H=h.split(' '),K=k.split(' '),R=r.split(' ');R.forEach((x,i)=>{if(x==='_')return;KI.h.push({id:'h'+H[i],ch:H[i],r:x,row,set});KI.k.push({id:'k'+K[i],ch:K[i],r:x,row,set})})}
+for(const sc of ['h','k'])for(const it of KI[sc])KBY[it.ch]=it;
+function hookFor(it){
+ if(HOOK[it.ch])return HOOK[it.ch];
+ if(it.set==='dak'){if(it.row==='pa')return 'The small circle turns an h sound into p.';const m={ga:'k into g',za:'s into z',da:'t into d',ba:'h into b'}[it.row];return 'The two marks turn '+m+'.'+(it.row==='da'&&(it.r==='ji'||it.r==='zu')?' Rare: the same sound is normally written with the za row.':'')}
+ if(it.set==='yoon'){const a=Array.from(it.ch);return a[0]+' plus a small '+a[1]+': the two blend into one beat, '+it.r+'.'}
+ return '';
+}
+const klv=it=>{const o=S.kana[it.id];return !o?0:o.s>=3?3:o.s>0?2:1};
+let kq=null,kSel=null,kses={ok:0,n:0},kw=null,kwIn='',kwRes=null;
+function kpool(){const sel=S.set.kset,p=KI[S.set.kscript].filter(it=>sel.includes(it.set));return p.length?p:KI[S.set.kscript].filter(it=>it.set==='a')}
+function nextKana(){
+ const p=kpool(),last=kq&&kq.it;
+ const w=p.map(it=>{if(it===last&&p.length>1)return 0;const o=S.kana[it.id];if(!o)return 3;if(o.s===0)return 4;return o.s>=3?0.6:2});
+ let t=Math.random()*w.reduce((a,b)=>a+b,0),it=p[0];
+ for(let i=0;i<p.length;i++){t-=w[i];if(t<=0&&w[i]>0){it=p[i];break}}
+ let others=shuffle(p.filter(x=>x.r!==it.r));
+ if(others.length<3)others=others.concat(shuffle(KI[S.set.kscript].filter(x=>x.r!==it.r&&!others.includes(x))));
+ const opts=[it];for(const x of others){if(opts.length>=4)break;if(!opts.some(y=>y.r===x.r))opts.push(x)}
+ kq={it,type:Math.random()<0.5?'see':'hear',opts:shuffle(opts),picked:-1};
+}
+function kgrade(it,ok){const o=Object.assign({s:0,r:0,w:0},S.kana[it.id]);if(ok){o.s++;o.r++}else{o.s=0;o.w++}o.u=Date.now();S.kana[it.id]=o;save()}
+function kanaTop(){
+ const sc=S.set.kscript,v=S.set.kview;
+ const b=(act,val,cur,label)=>`<button class="chip" data-act="${act}" data-v="${val}" aria-pressed="${val===cur}">${label}</button>`;
+ return `<div class="ktop"><div class="cgrp">${b('kscript','h',sc,'Hiragana <span lang="ja">あ</span>')}${b('kscript','k',sc,'Katakana <span lang="ja">ア</span>')}</div><div class="cgrp">${b('kview','chart',v,'Chart')}${b('kview','cards',v,'Cards')}${b('kview','quiz',v,'Quiz')}${b('kview','read',v,'Read words')}</div></div>`;
+}
+function kCell(ch,r){if(ch==='_')return '<span></span>';const it=KBY[ch];return `<button class="kc lv${klv(it)}${kSel===ch?' sel':''}" data-act="kcell" data-ch="${esc(ch)}" aria-label="${esc(ch)} ${esc(r)}"><span class="kg" lang="ja">${esc(ch)}</span><span class="kr">${esc(r)}</span></button>`}
+function kSection(title,set){const sc=S.set.kscript,rows=KROWS.filter(r=>set==='basic'?(r[1]!=='dak'&&r[1]!=='yoon'):r[1]===set);return `<h3 class="kh">${title}</h3><div class="kgrid${set==='yoon'?' k3':''}">${rows.map(r=>{const C=(sc==='h'?r[2]:r[3]).split(' '),R=r[4].split(' ');return C.map((c,i)=>kCell(c,R[i])).join('')}).join('')}</div>`}
+function renderKChart(){
+ const det=kSel?(()=>{const it=KBY[kSel];return `<div class="kdet"><div class="kbig" lang="ja">${esc(it.ch)}</div><div><div class="verdict">${esc(it.r)}</div><div class="note">${esc(hookFor(it))}</div><button class="btn" data-act="ksay">${ICON}Play</button></div></div>`})():`<p class="roma" style="margin:10px 0">Tap any character to hear it and see a memory hook. Start with the first two rows, then quiz yourself.</p>`;
+ stage.innerHTML=kanaTop()+det+`<div class="legend"><span><i></i>new</span><span><i style="background:color-mix(in srgb,var(--acc) 10%,var(--card))"></i>seen</span><span><i style="background:color-mix(in srgb,var(--acc) 30%,var(--card))"></i>learning</span><span><i style="background:var(--acc)"></i>known (3 right in a row)</span></div>`+kSection('Basic characters','basic')+kSection('With marks: voiced sounds','dak')+kSection('Combinations with small ya, yu, yo','yoon');
+}
+function setChipsHTML(){
+ const sc=S.set.kscript;
+ return `<div class="cgrp kset"><span class="cgl">Practice</span>${KSETS.map(id=>{const r=KROWS.find(x=>x[1]===id),g=(sc==='h'?r[2]:r[3]).split(' ')[0];const lab=id==='dak'?'Marks '+g:id==='yoon'?'Combos '+g:g+' '+id;return `<button class="chip" data-act="kset" data-v="${id}" aria-pressed="${S.set.kset.includes(id)}"><span lang="ja">${esc(lab)}</span></button>`}).join('')}</div>`;
+}
+function renderKQuiz(){
+ if(!kq)nextKana();
+ const q=kq,it=q.it,done=q.picked>=0,see=q.type==='see';
+ const head=see?`<div class="cat">What sound is this?</div><div class="kbig" lang="ja">${esc(it.ch)}</div>`:`<div class="cat">Which character did you hear?</div><div class="audio center"><button class="big" data-act="ksay" aria-label="Play the sound">${ICON}</button></div>`;
+ const opt=(o,i)=>{const cls=done?(o===it?'ok':(i===q.picked?'no':'')):'';return `<button class="btn opt ${see?'kro':'kopt'} ${cls}" data-act="kopt" data-i="${i}" ${done?'disabled':''} ${see?'':'lang="ja"'}>${esc(see?o.r:o.ch)}</button>`};
+ stage.innerHTML=kanaTop()+setChipsHTML()+`<div class="card">${head}<div class="opts k2">${q.opts.map(opt).join('')}</div>${done?`<div class="kdet"><div class="kbig sm" lang="ja">${esc(it.ch)}</div><div><div class="verdict">${esc(it.r)}</div><div class="note">${esc(hookFor(it))}</div></div></div><button class="btn pri" data-act="knext">Next</button>`:''}</div>`;
+}
+function kWords(){
+ const A=new Set(['ー','っ','ッ','、',' ']);
+ for(const sc of ['h','k'])for(const it of KI[sc])if(S.set.kset.includes(it.set))for(const c of it.ch)A.add(c);
+ return DECK.ja.filter(c=>c.k.length<=16&&Array.from(c.k).every(ch=>A.has(ch)));
+}
+function nextKW(){const w=kWords(),o=w.filter(x=>x!==kw);kw=w.length?pick(o.length?o:w):null;kwIn='';kwRes=null}
+function renderKRead(){
+ const w=kWords();
+ if(!kw||!w.includes(kw))nextKW();
+ if(!kw){stage.innerHTML=kanaTop()+setChipsHTML()+`<div class="card"><div class="prompt">No words yet.</div><p>Words from your decks unlock once every character in them is in a row you selected above. Add a few more rows.</p></div>`;return}
+ stage.innerHTML=kanaTop()+setChipsHTML()+`<div class="card"><div class="cat">Read it, then type how it sounds · ${w.length} words use only the rows you selected</div><div class="kword" lang="ja">${esc(kw.k)}</div>
+ <input id="kwin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the sound in romaji" value="${esc(kwIn)}">
+ <div class="audio"><button class="btn pri" data-act="kwcheck">Check</button><button class="btn" data-act="ksay">${ICON}Hear it</button><button class="btn" data-act="kwnext">Next word</button></div>
+ ${kwRes===null?'':`<div class="hr"></div><div class="verdict">${kwRes?'Correct.':'Not quite. It reads:'}</div><div class="roma">${esc(kw.r)}</div><div class="prompt">${esc(kw.en)}</div>${kw.t!==kw.k?`<div class="kana" lang="ja">With kanji: ${esc(kw.t)}</div>`:''}`}</div>`;
+}
+let kcq=[],krev=false;
+function kBuild(){
+ const now=Date.now(),p=kpool();
+ const due=p.filter(it=>{const o=S.kana[it.id];return o&&(!o.due||o.due<=now)}).sort((a,b)=>(S.kana[a.id].due||0)-(S.kana[b.id].due||0));
+ const fresh=p.filter(it=>!S.kana[it.id]).slice(0,15);
+ kcq=due.concat(fresh);krev=false;
+}
+function kfgrade(it,g){
+ const o=Object.assign({s:0,r:0,w:0,b:0},S.kana[it.id]),now=Date.now();
+ if(g===0){o.s=0;o.w++;o.b=0;o.due=now+6e4}
+ else{o.s++;o.r++;o.b=Math.min(IV.length-1,(o.b||0)+(g===2?2:1));o.due=now+IV[o.b]*DAY-36e5}
+ o.u=now;S.kana[it.id]=o;save();
+}
+function renderKCards(){
+ if(!kcq.length)kBuild();
+ const rf=S.set.kdir==='r';
+ const dirB=`<div class="cgrp kset"><span class="cgl">Show</span><button class="chip" data-act="kfdir" data-v="ch" aria-pressed="${!rf}">Character</button><button class="chip" data-act="kfdir" data-v="r" aria-pressed="${rf}">Sound</button></div>`;
+ if(!kcq.length){stage.innerHTML=kanaTop()+setChipsHTML()+dirB+`<div class="card"><div class="cat">${S.set.kscript==='h'?'Hiragana':'Katakana'}</div><div class="prompt">All caught up for these rows.</div><p class="roma">Add more rows above, or keep going with a mixed review.</p><div class="grow"></div><button class="btn pri" data-act="kfahead">Review 20 random characters</button></div>`;return}
+ const it=kcq[0],isNew=!S.kana[it.id];
+ const play=`<div class="audio center"><button class="btn" data-act="ksay">${ICON}Play</button></div>`;
+ const glyph=`<div class="kbig" lang="ja">${esc(it.ch)}</div>`;
+ const sound=`<div class="verdict" style="font-size:36px;text-align:center">${esc(it.r)}</div>`;
+ const front=rf?sound+play:glyph;
+ const back=(rf?glyph:sound+play)+`<div class="note">${esc(hookFor(it))}</div>`;
+ stage.innerHTML=kanaTop()+setChipsHTML()+dirB+`<div class="card"><div class="cat">${S.set.kscript==='h'?'Hiragana':'Katakana'}${isNew?' · new':''} · ${kcq.length} in this session</div>${front}<div class="grow"></div>${krev?'<div class="hr"></div>'+back:''}</div>`+
+ (krev?`<div class="grades"><button class="btn" data-act="kfg0">Again<small>missed it</small></button><button class="btn pri" data-act="kfg1">Good<small>got it</small></button><button class="btn" data-act="kfg2">Easy<small>instant</small></button></div>`:`<button class="btn pri wide" data-act="kfrev">Show answer</button>`);
+}
+function renderKana(){const v=S.set.kview;if(v==='cards')renderKCards();else if(v==='quiz')renderKQuiz();else if(v==='read')renderKRead();else renderKChart()}
+function kCurText(){const v=S.set.kview;if(v==='cards')return kcq.length?kcq[0].ch:'';if(v==='quiz')return kq?kq.it.ch:'';if(v==='read')return kw?kw.t:'';return kSel||''}
+function kAct(a,b){
+ if(a==='kscript'){S.set.kscript=b.dataset.v;kcq=[];kq=null;kSel=null;kw=null;saveLocal();render();return true}
+ if(a==='kview'){S.set.kview=b.dataset.v;saveLocal();render();if(S.set.kview==='cards'&&S.set.kdir==='r'&&kcq.length&&!krev)say(kcq[0].ch);if(S.set.kview==='quiz'&&kq&&kq.type==='hear'&&kq.picked<0)say(kq.it.ch);return true}
+ if(a==='kcell'){kSel=b.dataset.ch;render();say(kSel);return true}
+ if(a==='ksay'){const t=kCurText();if(t)say(t);return true}
+ if(a==='kset'){const v=b.dataset.v,ks=S.set.kset,i=ks.indexOf(v);if(i<0)ks.push(v);else if(ks.length>1)ks.splice(i,1);kq=null;kw=null;kcq=[];saveLocal();render();if(S.set.kview==='quiz'&&kq&&kq.type==='hear')say(kq.it.ch);return true}
+ if(a==='kopt'){if(kq.picked>=0)return true;kq.picked=+b.dataset.i;const ok=kq.opts[kq.picked]===kq.it;kses.n++;if(ok)kses.ok++;kgrade(kq.it,ok);render();say(kq.it.ch);return true}
+ if(a==='knext'){nextKana();render();if(kq.type==='hear')say(kq.it.ch);return true}
+ if(a==='kwcheck'){kwIn=($('#kwin')||{}).value||'';if(!kwIn.trim()){flash('Type the sound first, for example eki.');return true}const x=roN(kwIn),y=roN(kw.r);kwRes=x===y||ratio(x,y)>=0.9;render();say(kw.t);return true}
+ if(a==='kwnext'){nextKW();render();return true}
+ const sayFront=()=>{if(S.set.kdir==='r'&&kcq.length)say(kcq[0].ch)};
+ if(a==='kfrev'){krev=true;render();if(kcq.length)say(kcq[0].ch);return true}
+ if(a==='kfg0'||a==='kfg1'||a==='kfg2'){const c=kcq.shift(),g=+a[3];kfgrade(c,g);if(g===0)kcq.splice(Math.min(kcq.length,3),0,c);krev=false;render();sayFront();return true}
+ if(a==='kfahead'){kcq=shuffle(kpool()).slice(0,20);krev=false;render();sayFront();return true}
+ if(a==='kfdir'){S.set.kdir=b.dataset.v;krev=false;saveLocal();render();sayFront();return true}
+ return false;
+}
+
+function renderStats(){
+ const s=$('#stats'),m=S.set.mode;
+ if(m==='cards'){const cs=S.cards[L()],p=pool(),now=Date.now();const due=p.filter(x=>cs[x.id]&&cs[x.id].due<=now).length,nw=p.filter(x=>!cs[x.id]).length,lr=p.filter(x=>cs[x.id]&&cs[x.id].b>=2).length;s.textContent=`${due} due · ${nw} not started · ${lr} of ${p.length} learned`}
+ else if(m==='listen')s.textContent=lt.n?`${lt.ok} of ${lt.n} right this session. Misses come back in Cards.`:'Tap the big button to hear the phrase again.';
+ else if(m==='speak')s.textContent=st.n?`Average match this session: ${Math.round(st.sum/st.n)}%`:'The score shows how well the phone understood you, a good proxy for clear pronunciation.';
+ else if(m==='kana'){const it=KI[S.set.kscript],kn=it.filter(x=>klv(x)===3).length;s.textContent=`${kn} of ${it.length} ${S.set.kscript==='h'?'hiragana':'katakana'} known`+(S.set.kview==='cards'?` \u00b7 ${KI[S.set.kscript].filter(x=>S.kana[x.id]&&S.kana[x.id].due&&S.kana[x.id].due<=Date.now()).length} due`:'')+(kses.n?` \u00b7 quiz: ${kses.ok} of ${kses.n} right this session`:'')}
+ else s.textContent='';
+}
+function renderSettings(){
+ $('#romaWrap').hidden=L()!=='ja';$('#romaChk').checked=!!S.set.roma;
+ $('#dirSel').value=S.set.dir;$('#newSel').value=String(S.set.newPer);
+ $('#dirSel').options[1].textContent=`The ${LNAME[L()]} phrase, recall the English`;
+ fillVoices();
+}
+function fillVoices(){
+ const sel=$('#voiceSel');if(!sel)return;
+ const vs=voicesFor(L());
+ sel.innerHTML=`<option value="">Automatic${vs.length?'':' (no '+LNAME[L()]+' voice listed)'}</option>`+vs.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+ sel.value=S.set.voice[L()]||'';
+ audioInfo();
+}
+function audioInfo(){const el=$('#audioInfo');if(!el)return;const n=window.speechSynthesis?voicesFor(L()).length:-1;el.textContent=`On this device: ${n<0?'speech not available':n+' '+LNAME[L()]+' voice'+(n===1?'':'s')+' listed'}`;const e=$('#engSel');if(e)e.value=S.set.engine||'auto'}
+function render(){
+ document.body.dataset.lang=L();
+ document.querySelectorAll('#langSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L()));
+ if(S.set.mode==='kana'&&L()!=='ja')S.set.mode='cards';
+ document.querySelectorAll('#tabs button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.mode===S.set.mode);if(b.dataset.mode==='kana')b.hidden=L()!=='ja'});
+ renderChips();
+ const m=S.set.mode;
+ if(m==='cards')renderCards();else if(m==='listen')renderListen();else if(m==='speak')renderSpeak();else if(m==='kana')renderKana();else renderGrammar();
+ renderStats();
+}
+function setMode(m){
+ S.set.mode=m;saveLocal();
+ if(m==='cards'&&!q.length)buildQueue();
+ render();
+ if(m==='listen'&&lc)say(lc.t);
+ if(m==='speak'&&sc&&!(S.set.memory))say(sc.t);
+ if(m==='kana'&&S.set.kview==='quiz'&&kq&&kq.type==='hear'&&kq.picked<0)say(kq.it.ch);
+ window.scrollTo(0,0);
+}
+function resetLang(){lc=null;sc=null;lesson=null;dAns={};lt={ok:0,n:0};st={sum:0,n:0};buildQueue()}
+
+// ---------- events ----------
+$('#langSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.lang===L())return;S.set.lang=b.dataset.lang;saveLocal();resetLang();renderSettings();setMode(S.set.mode)});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.mode)});
+$('#chips').addEventListener('click',e=>{
+ const b=e.target.closest('.chip');if(!b)return;
+ const k=b.dataset.cat,sel=S.set.cats[L()];
+ if(!k)S.set.cats[L()]=[];else{const i=sel.indexOf(k);if(i<0)sel.push(k);else sel.splice(i,1)}
+ saveLocal();buildQueue();lc=null;sc=null;render();
+});
+stage.addEventListener('input',e=>{if(e.target.id==='said')said=e.target.value;if(e.target.id==='kwin')kwIn=e.target.value});
+stage.addEventListener('keydown',e=>{if(e.target.id==='kwin'&&e.key==='Enter'){e.preventDefault();const b=stage.querySelector('[data-act=kwcheck]');if(b)b.click()}});
+stage.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const a=b.dataset.act,m=S.set.mode;
+ const cur=m==='cards'?q[0]:m==='listen'?lc:sc;
+ if(a[0]==='k'&&kAct(a,b))return;
+ if(a==='play'||a==='slow'){if(cur)say(cur.t,a==='slow');return}
+ if(a==='reveal'){revealed=true;render();if(S.set.dir==='en')say(q[0].t);return}
+ if(a==='g0'||a==='g1'||a==='g2'){
+  const c=q.shift(),g=+a[1];grade(c,g);if(g===0)q.splice(Math.min(q.length,4),0,c);
+  revealed=false;render();if(S.set.dir==='tl'&&q.length)say(q[0].t);return;
+ }
+ if(a==='ahead'){q=shuffle(pool()).slice(0,15);revealed=false;render();if(S.set.dir==='tl'&&q.length)say(q[0].t);return}
+ if(a==='peek'){peek=!peek;render();return}
+ if(a==='opt'){
+  if(answered)return;picked=+b.dataset.i;answered=true;const ok=opts[picked]===lc;lt.n++;if(ok)lt.ok++;
+  if(!ok){const o=S.cards[L()][lc.id];if(o){o.due=Date.now();o.b=Math.max(0,o.b-1);o.u=Date.now();save()}}
+  render();return;
+ }
+ if(a==='nextL'){nextListen();render();say(lc.t);return}
+ if(a==='spPeek'){spPeek=true;render();return}
+ if(a==='mem'){S.set.memory=b.checked;saveLocal();render();return}
+ if(a==='check'){
+  said=($('#said')||{}).value||'';if(!said.trim()){flash('Say or type the phrase in the box first.');return}
+  res=score(sc,said);st.sum+=Math.round(res*100);st.n++;render();return;
+ }
+ if(a==='nextS'){nextSpeak();render();if(!S.set.memory)say(sc.t);return}
+ if(a==='glink'){lesson=b.dataset.id;dAns={};setMode('grammar');return}
+ if(a==='lesson'){lesson=b.dataset.id;dAns={};render();window.scrollTo(0,0);return}
+ if(a==='lessons'){lesson=null;render();window.scrollTo(0,0);return}
+ if(a==='sayx'){const x=LESSONS[L()].find(y=>y.id===lesson);if(x)say(x.ex[+b.dataset.i][0]);return}
+ if(a==='dpick'){
+  const qi=+b.dataset.q;if(dAns[qi]!=null)return;dAns[qi]=+b.dataset.j;
+  const x=LESSONS[L()].find(y=>y.id===lesson);
+  if(Object.keys(dAns).length===x.drill.length){const r=x.drill.filter((d,i)=>dAns[i]===d[2]).length;const prev=S.les[L()][x.id];if(prev==null||r>prev){S.les[L()][x.id]=r;save()}}
+  const y=window.scrollY;render();window.scrollTo(0,y);return;
+ }
+ if(a==='dretry'){dAns={};const y=window.scrollY;render();window.scrollTo(0,y);return}
+ if(a==='practice'){
+  const ids=DECK[L()].filter(c=>c.g===lesson).map(c=>c);q=shuffle(ids).slice(0,15);revealed=false;S.set.mode='cards';saveLocal();render();window.scrollTo(0,0);return;
+ }
+});
+$('#voiceSel').addEventListener('change',e=>{S.set.voice[L()]=e.target.value;saveLocal()});
+$('#testVoice').addEventListener('click',()=>say(L()==='es'?'Hola, ¿cómo está?':'こんにちは、はじめまして'));
+$('#dirSel').addEventListener('change',e=>{S.set.dir=e.target.value;saveLocal();revealed=false;render()});
+$('#newSel').addEventListener('change',e=>{S.set.newPer=+e.target.value;saveLocal();buildQueue();render()});
+$('#romaChk').addEventListener('change',e=>{S.set.roma=e.target.checked;saveLocal();render()});
+$('#resetBtn').addEventListener('click',()=>{$('#dlgP').textContent=`This clears your ${LNAME[L()]} card history and lesson scores. Settings stay.`;$('#dlg').hidden=false;$('#dlgNo').focus()});
+$('#dlgNo').addEventListener('click',()=>{$('#dlg').hidden=true});
+$('#dlgYes').addEventListener('click',()=>{S.cards[L()]={};S.les[L()]={};save();$('#dlg').hidden=true;resetLang();render()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dlg').hidden)$('#dlg').hidden=true});
+
+buildQueue();renderSettings();render();
+if(window.speechSynthesis){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){}}
+}
+</script>
+</body>
+</html>
