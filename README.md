@@ -1,6 +1,6 @@
 # flashcards
 
-Flash cards for learning a new language: travel Spanish (plus phrases for working with contractors) and travel Japanese.
+Flash cards for learning a new language: travel Spanish, Japanese, and Chinese.
 
 Open the app: https://yehugit.github.io/flashcards/
 
